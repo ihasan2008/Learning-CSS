@@ -1,4 +1,4 @@
-# অধ্যায় 14 — Advanced CSS
+# Topic 14 — Advanced CSS
 
 ## 1. Advanced CSS কী?
 Advanced CSS মানে শুধু নতুন property মুখস্থ করা নয়। বড় project-এ CSS কীভাবে predictable, reusable, maintainable, responsive, accessible এবং performant রাখা যায়—সেটিও advanced skill-এর অংশ।
