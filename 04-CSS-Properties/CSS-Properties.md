@@ -1,250 +1,490 @@
-# > 4. CSS Properties
+# অধ্যায় 04 — CSS Properties
 
-## 4.1 Property কী?
+## 1. Property কী?
 
-CSS Property নির্ধারণ করে নির্বাচিত Element-এর কোন বৈশিষ্ট্য পরিবর্তন হবে। যেমন `color` Text Color, `width` Width এবং `display` Layout behavior নিয়ন্ত্রণ করে।
+CSS property বলে দেয় selected element-এর কোন বৈশিষ্ট্য পরিবর্তন করতে হবে। Selector element খুঁজে দেয়, property বলে কী পরিবর্তন হবে, আর value বলে সেই পরিবর্তনের মান।
 
-```css
+~~~css
 .card {
   color: #222;
   background-color: white;
-  width: min(100%, 30rem);
-  padding: 1.25rem;
+  padding: 1rem;
   border: 1px solid #ddd;
 }
-```
+~~~
 
-## 4.2 Text Properties
+এখানে .card selector; color, background-color, padding ও border property; ডান পাশের অংশ value।
+
+এই অধ্যায়ে property-গুলোকে কাজ অনুযায়ী ভাগ করে শেখা হবে। প্রতিটি property মুখস্থ না করে তার কাজ, accepted value এবং অন্য property-এর সাথে সম্পর্ক বোঝার চেষ্টা করবে।
+
+## 2. Text Properties
+
+Text property দিয়ে লেখার রং, alignment, spacing, decoration ও wrapping নিয়ন্ত্রণ করা হয়।
+
+| Property | কাজ | Example |
+|---|---|---|
+| color | text color | color: #222 |
+| text-align | inline content alignment | text-align: center |
+| text-decoration | underline/line-through | text-decoration: underline |
+| text-transform | letter case | text-transform: uppercase |
+| text-indent | প্রথম line indent | text-indent: 2rem |
+| text-shadow | text shadow | text-shadow: 1px 2px 3px #999 |
+| letter-spacing | অক্ষরের ব্যবধান | letter-spacing: .05em |
+| word-spacing | শব্দের ব্যবধান | word-spacing: .2em |
+| line-height | line box-এর উচ্চতা | line-height: 1.6 |
+| white-space | whitespace ও wrapping | white-space: nowrap |
+| text-overflow | clipped text indicator | text-overflow: ellipsis |
+| overflow-wrap | দীর্ঘ word ভাঙা | overflow-wrap: anywhere |
+| word-break | word breaking behavior | word-break: normal |
+
+উদাহরণ:
+
+~~~css
+.article-text {
+  color: #333;
+  text-align: start;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+~~~
+
+**line-height কেন গুরুত্বপূর্ণ?** খুব কম হলে line-গুলো গায়ে গায়ে লাগে; খুব বেশি হলে paragraph বিচ্ছিন্ন দেখায়। Body text-এর জন্য 1.5–1.7 একটি starting point হতে পারে; font ও design অনুযায়ী ঠিক করবে।
+
+### Text ellipsis
+
+~~~css
+.product-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+~~~
+
+এক লাইনের text overflow হলে শেষে ellipsis দেখায়। Element-এর সীমাবদ্ধ width থাকা দরকার।
+
+## 3. Font Properties
+
+Font property লেখার typeface, size, weight ও style নির্ধারণ করে।
 
 | Property | কাজ |
 |---|---|
-| `color` | Text Color |
-| `text-align` | Horizontal alignment |
-| `text-decoration` | Underline/line-through |
-| `text-transform` | Uppercase/lowercase |
-| `text-indent` | প্রথম লাইনের indentation |
-| `text-shadow` | Text shadow |
-| `letter-spacing` | অক্ষরের ব্যবধান |
-| `word-spacing` | শব্দের ব্যবধান |
-| `line-height` | Line-এর উচ্চতা |
-| `white-space` | whitespace ও wrapping |
-| `text-overflow` | Overflow text indicator |
-| `overflow-wrap` | দীর্ঘ শব্দ ভাঙা |
-| `word-break` | Word breaking behavior |
+| font-family | font family নির্বাচন |
+| font-size | font size |
+| font-style | normal/italic/oblique |
+| font-weight | font thickness |
+| font-variant | variant features |
+| font-stretch | font width |
+| font | shorthand |
 
-```css
-.article {
-  color: #252525;
-  line-height: 1.7;
-  text-align: start;
-  overflow-wrap: anywhere;
-}
-.title {
-  text-decoration: none;
-  letter-spacing: -0.02em;
-}
-```
-
-## 4.3 Font Properties
-
-- `font-family`: Font stack।
-- `font-size`: Text size।
-- `font-style`: normal/italic।
-- `font-weight`: Boldness।
-- `font-variant`: Variant features।
-- `font-stretch`: Font width।
-- `font`: Shorthand।
-
-```css
+~~~css
 body {
-  font-family: Inter, system-ui, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem;
   font-weight: 400;
+  font-style: normal;
 }
-h1 { font-size: clamp(2rem, 5vw, 4rem); }
-```
 
-## 4.4 Background Properties
+h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+}
+~~~
 
-`background-color`, `background-image`, `background-repeat`, `background-position`, `background-size`, `background-attachment`, `background-origin`, `background-clip`, `background-blend-mode`, shorthand `background`।
+font-family-তে একাধিক font দেওয়া হয়। Browser প্রথমটি না পেলে পরেরটি চেষ্টা করে। শেষে generic family রাখা ভালো।
 
-```css
+## 4. Background Properties
+
+Background element-এর পেছনের রং বা image নিয়ন্ত্রণ করে।
+
+- background-color — background color।
+- background-image — image বা gradient।
+- background-repeat — image repeat হবে কি না।
+- background-position — image-এর অবস্থান।
+- background-size — image-এর size।
+- background-attachment — background scroll-এর সাথে কীভাবে থাকবে।
+- background-origin — positioning area।
+- background-clip — background কোথা পর্যন্ত paint হবে।
+- background-blend-mode — একাধিক background layer blend।
+- background — shorthand।
+
+~~~css
 .hero {
-  background:
-    linear-gradient(rgb(0 0 0 / 45%), transparent),
-    url("../images/hero.jpg") center / cover no-repeat;
+  min-height: 20rem;
+  background-color: #172554;
+  background-image:
+    linear-gradient(rgb(0 0 0 / 45%), rgb(0 0 0 / 15%)),
+    url("../images/hero.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
-```
+~~~
 
-একাধিক Background Layer comma দিয়ে আলাদা হয়। প্রথম Layer সামনে থাকে।
+cover image-কে container পুরো ঢাকতে scale করে; তাই কিছু অংশ crop হতে পারে। contain পুরো image দেখায়, তবে ফাঁকা জায়গা থাকতে পারে।
 
-## 4.5 Border ও Outline
+## 5. Border ও Outline
 
-Border-এর Property: `border-width`, `border-style`, `border-color`, `border-radius`, `border-top`, ইত্যাদি।
+Border element-এর box-এর চারপাশে line তৈরি করে। Outline সাধারণত box-এর বাইরে আঁকা হয় এবং layout space নেয় না।
 
-```css
+~~~css
 .card {
-  border: 1px solid #ddd;
+  border: 1px solid #d1d5db;
   border-radius: 1rem;
 }
+
 button:focus-visible {
   outline: 3px solid royalblue;
   outline-offset: 3px;
 }
-```
+~~~
 
-Outline সাধারণত Layout-এর জায়গা নেয় না; keyboard focus indicator হিসেবে গুরুত্বপূর্ণ। Focus outline সরিয়ে দিলে বিকল্প দৃশ্যমান Focus Style দিতে হবে।
+প্রয়োজনীয় property: border-width, border-style, border-color, border-radius, border-top/right/bottom/left, outline-width/style/color/offset।
 
-## 4.6 Box Model
+Keyboard user যেন focus করা element দেখতে পারে, তাই focus outline অকারণে সরাবে না।
 
-প্রতিটি CSS Box-এর চারটি প্রধান স্তর:
-1. Content
-2. Padding
-3. Border
-4. Margin
+## 6. CSS Box Model
 
-Default `content-box`-এ declared width শুধু content width। `border-box`-এ width-এর মধ্যে padding ও border অন্তর্ভুক্ত।
+প্রতিটি element-এর box-কে চারটি অংশে ভাবো:
 
-```css
+1. **Content:** text, image বা child content-এর জায়গা।
+2. **Padding:** content ও border-এর মাঝের ভেতরের space।
+3. **Border:** padding-এর বাইরের line।
+4. **Margin:** border-এর বাইরের space।
+
+~~~css
+.box {
+  width: 300px;
+  padding: 20px;
+  border: 5px solid black;
+  margin: 10px;
+}
+~~~
+
+Default content-box হলে মোট border-box width = 300 + 20×2 + 5×2 = 350px। দুই পাশের margin যোগ করলে মোট horizontal occupied space 370px।
+
+~~~css
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
-```
+~~~
 
-`margin` বাইরের spacing, `padding` ভেতরের spacing। Vertical margin collapse হতে পারে; Flex/Grid item-এ সাধারণ block margin collapsing হয় না।
+border-box হলে declared width-এর মধ্যে content, padding ও border অন্তর্ভুক্ত হয়। তাই layout হিসাব করা সহজ হয়।
 
-## 4.7 Sizing Properties
+### Margin বনাম Padding
+- দুইটি card-এর মধ্যে দূরত্ব: margin বা parent-এর gap।
+- card-এর border ও text-এর মধ্যে দূরত্ব: padding।
+- Flex/Grid item-এর মাঝের spacing-এর জন্য gap সাধারণত পরিষ্কার পদ্ধতি।
 
-`width`, `min-width`, `max-width`, `height`, `min-height`, `max-height`, `aspect-ratio`, `box-sizing`।
+## 7. Width, Height ও Sizing
 
-```css
+| Property | কাজ |
+|---|---|
+| width / height | preferred width/height |
+| min-width / min-height | সর্বনিম্ন সীমা |
+| max-width / max-height | সর্বোচ্চ সীমা |
+| aspect-ratio | width-height ratio |
+| box-sizing | width/height কীভাবে গণনা হবে |
+
+~~~css
 .container {
   width: min(100% - 2rem, 70rem);
   margin-inline: auto;
 }
+
 .thumbnail {
+  width: 100%;
   aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
-```
+~~~
 
-## 4.8 Display ও Visibility
+Fixed width সবসময় ব্যবহার কোরো না। ছোট screen-এ overflow হতে পারে। Flexible width-এর সাথে min/max constraint ব্যবহার করো।
 
-- `display: block`, `inline`, `inline-block`
-- `display: flex`, `inline-flex`
-- `display: grid`, `inline-grid`
-- `display: none`
-- `visibility: hidden`
-- `opacity: 0`
+## 8. Display ও Visibility
 
-`display:none` Element-কে layout থেকে সরায়; `visibility:hidden` জায়গা রেখে লুকায়; `opacity:0` visual transparency দেয়, কিন্তু Element interaction/focus behavior নিজে থেকে বন্ধ করে না।
+display element-এর layout participation ও box behavior নিয়ন্ত্রণ করে।
 
-## 4.9 Positioning Properties
+| Value | সাধারণ অর্থ |
+|---|---|
+| block | নতুন line-এ block box |
+| inline | text line-এর মধ্যে inline |
+| inline-block | inline flow-এ থেকেও width/height গ্রহণ |
+| flex | flex formatting context |
+| grid | grid formatting context |
+| none | element-এর box তৈরি হয় না |
 
-`position`: static, relative, absolute, fixed, sticky। সাথে `top`, `right`, `bottom`, `left`, logical inset properties ও `z-index`।
+পার্থক্য:
+- display: none — element layout থেকে সরে যায়।
+- visibility: hidden — জায়গা রেখে দৃশ্যমানতা লুকায়।
+- opacity: 0 — transparent করে, কিন্তু নিজে থেকে focus বা pointer interaction বন্ধ করে না।
 
-```css
-.card { position: relative; }
-.badge {
+## 9. Position Properties
+
+position element-এর positioning method নির্ধারণ করে।
+
+- static — default normal flow।
+- relative — নিজের normal position ধরে রেখে offset করা যায়; positioned descendant-এর containing block হিসেবেও কাজ করতে পারে।
+- absolute — normal flow থেকে বের হয়; containing block অনুযায়ী অবস্থান নেয়।
+- fixed — সাধারণত viewport-এর সাথে fixed থাকে।
+- sticky — scroll অবস্থার ভিত্তিতে নির্দিষ্ট threshold-এ আটকে থাকে।
+
+~~~css
+.product-card {
+  position: relative;
+}
+
+.product-card__badge {
   position: absolute;
-  inset-block-start: .75rem;
-  inset-inline-end: .75rem;
+  top: 0.75rem;
+  right: 0.75rem;
 }
-```
 
-Absolute Element সাধারণত normal flow থেকে বের হয় এবং containing block অনুযায়ী অবস্থান নেয়।
+.help-button {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+}
+~~~
 
-## 4.10 Float ও Clear
+Offset property: top, right, bottom, left; logical alternative inset-block-start ও inset-inline-end। z-index stacking order নিয়ন্ত্রণ করে, তবে stacking context-এর নিয়ম বুঝতে হবে।
 
-`float: left/right/none` মূলত Text-এর পাশে Image বা Element ভাসানোর জন্য। `clear` float-এর পাশ এড়াতে ব্যবহৃত হয়। Modern Page Layout-এর জন্য Flexbox/Grid বেশি উপযুক্ত।
+## 10. Float ও Clear
 
-## 4.11 Overflow
+Float-এর ঐতিহাসিক ও গুরুত্বপূর্ণ ব্যবহার হলো text-কে image-এর পাশে wrap করানো।
 
-`overflow`, `overflow-x`, `overflow-y`, `overflow-wrap`, `text-overflow`।
+~~~css
+.article-image {
+  float: left;
+  width: 12rem;
+  margin: 0 1rem 1rem 0;
+}
+~~~
 
-```css
-.panel {
-  max-height: 20rem;
+clear floated element-এর পাশ এড়াতে ব্যবহৃত হয়। Modern page layout-এর জন্য Flexbox বা Grid ব্যবহার করো; Float-কে সাধারণ layout system হিসেবে ব্যবহার করার প্রয়োজন নেই।
+
+## 11. Overflow Properties
+
+Content box-এর বাইরে চলে গেলে overflow behavior নিয়ন্ত্রণ করে।
+
+- overflow
+- overflow-x
+- overflow-y
+- overflow-wrap
+- text-overflow
+
+~~~css
+.scroll-panel {
+  max-height: 15rem;
   overflow: auto;
 }
-.single-line {
+
+.one-line {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-```
+~~~
 
-## 4.12 Flexbox Properties
+auto প্রয়োজন হলে scroll তৈরি করে; hidden overflow clip করে; visible default behavior-এর কাছাকাছি।
 
-Container: `flex-direction`, `flex-wrap`, `flex-flow`, `justify-content`, `align-items`, `align-content`, `gap`।
+## 12. Flexbox Properties
 
-Items: `flex-grow`, `flex-shrink`, `flex-basis`, `flex`, `align-self`, `order`।
+Flexbox এক dimension-এ item সাজানোর জন্য—একটি row অথবা একটি column।
 
-## 4.13 Grid Properties
+Container properties:
+- display: flex
+- flex-direction
+- flex-wrap
+- flex-flow
+- justify-content
+- align-items
+- align-content
+- gap, row-gap, column-gap
 
-Container: `grid-template-columns`, `grid-template-rows`, `grid-template-areas`, `grid-auto-flow`, `grid-auto-columns`, `grid-auto-rows`, `gap), `justify-items`, `align-items), `place-items)।
+Item properties:
+- flex-grow
+- flex-shrink
+- flex-basis
+- flex
+- align-self
+- order
 
-Items: `grid-column`, `grid-row`, `grid-area`, `justify-self`, `align-self`।
-
-## 4.14 Transform, Transition ও Animation
-
-`transform`: translate, rotate, scale, skew।
-`transition`: property change smooth করে।
-`animation`: @keyframes-এর মাধ্যমে multi-step motion।
-
-```css
-.button {
-  transition: transform 180ms ease, background-color 180ms ease;
+~~~css
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
-.button:hover { transform: translateY(-2px); }
-```
+~~~
 
-## 4.15 Filter, Object ও Cursor
+justify-content main axis বরাবর distribution করে; align-items cross axis বরাবর alignment করে। flex-direction বদলালে main axis-ও বদলায়।
 
-- `filter`: blur(), brightness(), contrast(), grayscale(), drop-shadow()।
-- `backdrop-filter`: Element-এর পেছনের দৃশ্যমান অংশে filter।
-- `object-fit`: replaced content কীভাবে box পূরণ করবে।
-- `object-position`: content alignment।
-- `cursor`: pointer, not-allowed, text, grab ইত্যাদি।
+## 13. Grid Properties
 
-```css
+CSS Grid row এবং column—দুই dimension-এ layout তৈরি করে।
+
+Container properties:
+- grid-template-columns, grid-template-rows
+- grid-template-areas
+- grid-auto-flow, grid-auto-columns, grid-auto-rows
+- gap
+- justify-items, align-items, place-items
+
+Item properties:
+- grid-column, grid-row, grid-area
+- justify-self, align-self
+
+~~~css
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+~~~
+
+minmax(15rem, 1fr) প্রতিটি column-কে কমপক্ষে 15rem রাখে এবং অতিরিক্ত জায়গা ভাগ করতে দেয়। Container ছোট হলে auto-fit column সংখ্যা কমাতে পারে।
+
+## 14. Transform, Transition ও Animation
+
+### Transform
+Element-এর visual position, rotation, scale বা skew পরিবর্তন করে:
+
+~~~css
+.box:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+~~~
+
+### Transition
+Property-এর পরিবর্তনকে সময় ধরে smooth করে:
+
+~~~css
+.button {
+  background: royalblue;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.button:hover {
+  background: navy;
+  transform: translateY(-2px);
+}
+~~~
+
+### Animation
+@keyframes দিয়ে একাধিক state-এর motion তৈরি হয়। বিস্তারিত Effects ও At-Rules অধ্যায়ে।
+
+## 15. Filter ও Backdrop Filter
+
+filter element এবং তার rendered content-এ visual effect প্রয়োগ করে:
+
+~~~css
+.photo {
+  filter: grayscale(100%);
+}
+
+.photo:hover {
+  filter: grayscale(0%);
+}
+~~~
+
+Common functions: blur(), brightness(), contrast(), grayscale(), sepia(), saturate(), hue-rotate(), drop-shadow()।
+
+backdrop-filter element-এর পেছনের দৃশ্যমান অংশে effect দেয়; glass-like surface তৈরিতে ব্যবহার হয়। Browser support ও performance যাচাই করবে।
+
+## 16. Object Properties
+
+Image বা video তার box-এর মধ্যে কীভাবে থাকবে তা নিয়ন্ত্রণ করে।
+
+- object-fit: cover — box পূরণ করে, crop হতে পারে।
+- object-fit: contain — পুরো content দেখায়, ফাঁকা জায়গা হতে পারে।
+- object-fit: fill — box-এর অনুপাতে stretch হতে পারে।
+- object-position — content কোথায় থাকবে।
+
+~~~css
 .avatar {
   width: 5rem;
   aspect-ratio: 1;
   object-fit: cover;
+  object-position: center;
   border-radius: 50%;
 }
-```
+~~~
 
-## 4.16 আরও দরকারি Properties
+## 17. Cursor ও Interaction Properties
 
-| Group | Properties |
+- cursor — pointer, text, grab, not-allowed ইত্যাদি।
+- pointer-events — pointer event target হবে কি না।
+- user-select — text selection behavior।
+- resize — resizable element-এর resize control।
+- accent-color — form control-এর accent color।
+
+~~~css
+button {
+  cursor: pointer;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type="checkbox"] {
+  accent-color: seagreen;
+}
+~~~
+
+Cursor শুধু visual hint; button সত্যিই disabled করতে HTML-এ disabled attribute দিতে হবে।
+
+## 18. আরও গুরুত্বপূর্ণ Properties
+
+| Category | Properties |
 |---|---|
-| Spacing | `margin`, `padding`, `gap` |
-| List | `list-style`, `list-style-type`, `list-style-position` |
-| Table | `border-collapse`, `border-spacing`, `table-layout` |
-| Interaction | `pointer-events`, `user-select`, `resize`, `accent-color` |
-| Layering | `z-index`, `isolation` |
-| Motion | `scroll-behavior`, `scroll-snap-type`, `scroll-margin` |
-| Logical | `margin-inline`, `padding-block`, `border-inline` |
+| List | list-style, list-style-type, list-style-position |
+| Table | border-collapse, border-spacing, table-layout |
+| Scroll | scroll-behavior, scroll-snap-type, scroll-margin |
+| Layer | z-index, isolation |
+| Logical spacing | margin-inline, padding-block, border-inline |
+| Content | content, quotes |
+| Form UI | accent-color, appearance |
 
-## শেখার পদ্ধতি
+## 19. Property শেখার নিয়ম
 
-প্রতিটি Property-এর জন্য পাঁচটি প্রশ্ন করো: এটি কী নিয়ন্ত্রণ করে? কোন Value গ্রহণ করে? কোন Element-এ প্রযোজ্য? অন্য Property-এর সাথে কী সম্পর্ক? Browser-এ পরিবর্তন করলে কী দেখা যায়?
+প্রতিটি property শেখার সময় প্রশ্ন করো:
+1. এটি কী নিয়ন্ত্রণ করে?
+2. কোন value গ্রহণ করে?
+3. কোন element বা layout-এ কাজ করে?
+4. অন্য property-এর সাথে dependency আছে কি?
+5. value পরিবর্তন করলে browser-এ কী বদলায়?
+6. MDN-এ browser compatibility কী বলা আছে?
 
-## Practice Tasks
+## 20. Practice Project — Responsive Product Grid
 
-1. Profile Card তৈরি করে Box Model-এর প্রতিটি অংশ পরীক্ষা করো।
-2. Navigation Bar Flexbox দিয়ে বানাও।
-3. Product Gallery Grid দিয়ে বানাও।
-4. Long text overflow সামলাও।
-5. Focus, hover ও disabled button state style করো।
+একটি product grid বানাও:
+- ৩–৬টি product card।
+- Image-এ object-fit ব্যবহার।
+- Card-এ padding, border, radius ও shadow।
+- Title ও description-এর typography।
+- Button-এ hover এবং focus-visible state।
+- Grid-এ repeat(auto-fit, minmax(...)) ব্যবহার।
+- Mobile width-এ horizontal overflow যেন না হয়।
+
+## 21. Practice Questions
+1. Margin ও padding-এর পার্থক্য কী?
+2. content-box ও border-box-এর পার্থক্য কী?
+3. display: none ও visibility: hidden কীভাবে আলাদা?
+4. Flexbox ও Grid কখন ব্যবহার করবে?
+5. position: absolute কোন containing block-এর ভিত্তিতে কাজ করে?
+6. object-fit: cover কী করে?
+7. overflow: auto ও overflow: hidden-এর পার্থক্য কী?
 
 ## References
-
 - [MDN — CSS Properties Reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference#properties)
 - [MDN — Box Model](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_model)
+- [MDN — Display](https://developer.mozilla.org/en-US/docs/Web/CSS/display)
 - [MDN — Flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout)
 - [MDN — Grid](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout)
-- [MDN — CSS Display](https://developer.mozilla.org/en-US/docs/Web/CSS/display)
+- [MDN — Position](https://developer.mozilla.org/en-US/docs/Web/CSS/position)
