@@ -1,4 +1,4 @@
-# অধ্যায় 12 — CSS Functions
+# Topic 12 — CSS Functions
 
 ## 1. CSS Function কী?
 CSS function হলো এমন value expression, যার নামের পরে parentheses-এর মধ্যে argument থাকে। Function browser-কে calculation, color generation, resource reference বা transform operation করতে বলে।
@@ -71,7 +71,7 @@ var() custom property-এর value নেয়।
 }
 ~~~
 
-প্রথম argument variable name; দ্বিতীয় optional fallback। Custom property অধ্যায়ে scope, inheritance ও fallback বিস্তারিত আছে।
+প্রথম argument variable name; দ্বিতীয় optional fallback। Custom property Topicে scope, inheritance ও fallback বিস্তারিত আছে।
 
 ## 7. Color Functions
 
