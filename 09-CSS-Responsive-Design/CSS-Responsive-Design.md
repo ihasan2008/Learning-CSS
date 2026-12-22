@@ -1,4 +1,4 @@
-# অধ্যায় 09 — Responsive Web Design
+# Topic 09 — Responsive Web Design
 
 ## 1. Responsive Design কী?
 
@@ -255,7 +255,7 @@ Media query viewport দেখে; container query কোনো component-এর
 }
 ~~~
 
-এটি Advanced Layout অধ্যায়ে বিস্তারিত পড়বে।
+এটি Advanced Layout Topicে বিস্তারিত পড়বে।
 
 ## 14. Responsive Testing Checklist
 
