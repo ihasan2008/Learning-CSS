@@ -1,142 +1,106 @@
 # > 12. CSS Functions
 
-CSS Function হলো এমন একটি Value Expression, যা Function Name ও Parentheses-এর মধ্যে Argument নিয়ে নির্দিষ্ট Value তৈরি করে বা হিসাব করে।
-
-সাধারণ Syntax:
-
+## 12.1 CSS Function কী?
+CSS Function হলো Value-এর মধ্যে ব্যবহৃত notation, যা calculation, color generation, resource reference বা transformation নির্ধারণ করে। Function-এর নামের পর parentheses-এর মধ্যে argument থাকে।
 ```css
-property: function-name(argument);
-```
-
-## 12.1 Calculation Functions
-
-### calc()
-
-বিভিন্ন Unit-এর Value গাণিতিকভাবে হিসাব করে।
-
-```css
-.container {
-    width: calc(100% - 2rem);
+.box {
+  width: calc(100% - 2rem);
+  color: rgb(20 80 180);
+  background: url("../images/bg.jpg");
 }
 ```
 
-### min()
+## 12.2 Mathematical Functions
 
-দেওয়া Value-গুলোর মধ্যে ছোটটি বেছে নেয়।
-
+### calc()
 ```css
-.box { width: min(90%, 70rem); }
+.content { width: calc(100% - 4rem); }
 ```
+Compatible units-এর মধ্যে arithmetic calculation করে।
 
-### max()
-
-Value-গুলোর মধ্যে বড়টি বেছে নেয়।
-
+### min() ও max()
 ```css
-.box { padding: max(1rem, 3vw); }
+.container { width: min(100% - 2rem, 70rem); }
+.panel { padding: max(1rem, 3vw); }
 ```
+min() ছোট, max() বড় মান নির্বাচন করে।
 
 ### clamp()
-
-Minimum, Preferred এবং Maximum Value নির্ধারণ করে।
-
 ```css
 h1 { font-size: clamp(2rem, 5vw, 4rem); }
 ```
+Minimum, preferred ও maximum value-এর মধ্যে result রাখে।
 
-## 12.2 Variable Function
-
-`var()` Custom Property-এর Value পড়ে।
-
+### minmax()
+Grid track-এর minimum ও maximum sizing নির্ধারণ করে।
 ```css
-.card {
-    color: var(--text-color, #222);
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 ```
 
-## 12.3 Color Functions
-
-* `rgb()`, `rgba()`
-* `hsl()`, `hsla()`
-* `hwb()`
-* `lab()`, `lch()`
-* `oklab()`, `oklch()`
-* `color()`, `color-mix()`
-
+## 12.3 var()
 ```css
-.box {
-    color: rgb(20 40 80);
-    background: color-mix(in srgb, royalblue 70%, white);
+:root { --brand: #2457c5; }
+button { background: var(--brand, blue); }
+```
+Custom Property value পড়ে; optional fallback থাকতে পারে।
+
+## 12.4 Color Functions
+rgb(), hsl(), hwb(), lab(), lch(), oklab(), oklch(), color(), color-mix()।
+```css
+:root {
+  --brand: oklch(55% 0.2 255);
+  --brand-soft: color-mix(in oklab, var(--brand), white 75%);
 }
 ```
+নতুন Color Space ব্যবহারের আগে Browser Support ও fallback যাচাই করো।
 
-Browser Support অনুযায়ী আধুনিক Color Function ব্যবহার করুন।
-
-## 12.4 URL Function
-
-`url()` External বা Local Resource-এর URL নির্দেশ করে।
-
+## 12.5 url()
+External resource reference করে।
 ```css
-.hero {
-    background-image: url("../images/hero.jpg");
-}
+.hero { background-image: url("../images/hero.webp"); }
+```
+Path stylesheet-এর অবস্থান অনুযায়ী resolve হয়। Asset size ও loading বিবেচনা করো।
+
+## 12.6 attr()
+HTML Attribute-এর value CSS-এ ব্যবহার করতে পারে।
+```css
+.tooltip::after { content: attr(data-label); }
+```
+attr() content generation-এ প্রচলিত। Typed attribute value অন্য Property-তে ব্যবহার করার support feature অনুযায়ী ভিন্ন হতে পারে।
+
+## 12.7 Gradient Functions
+linear-gradient(), radial-gradient(), conic-gradient(), repeating-linear-gradient(), repeating-radial-gradient(), repeating-conic-gradient()।
+```css
+.banner { background: linear-gradient(90deg, #0f172a, #2563eb); }
 ```
 
-## 12.5 attr() Function
-
-`attr()` Element-এর Attribute Value পড়তে পারে; এটি সাধারণত `content`-এ ব্যবহৃত হয়। Typed Attribute Value-এর আধুনিক ব্যবহার ও Browser Support সীমিত বা পরিবর্তনশীল হতে পারে।
-
+## 12.8 Transform Functions
 ```css
-.tooltip::after {
-    content: attr(data-label);
-}
+.element { transform: translate(10px, 5px) rotate(5deg) scale(1.05); }
 ```
+2D: translate, rotate, scale, skew, matrix।
+3D: translate3d, rotateX/Y/Z, scale3d, perspective, matrix3d।
 
-## 12.6 Gradient Functions
+## 12.9 Other Useful Functions
+- counter(), counters(): CSS counters।
+- cubic-bezier(), steps(): animation timing।
+- path(): motion-path geometry।
+- fit-content(): intrinsic sizing।
+- repeat(): Grid track repetition।
+- image-set(): resolution-aware image source selection।
 
-* `linear-gradient()`
-* `radial-gradient()`
-* `conic-gradient()`
-* Repeating Variants
-
-```css
-.banner {
-    background: radial-gradient(circle, #fff, #2563eb);
-}
-```
-
-## 12.7 Transform Functions
-
-* `translate()`, `translateX()`, `translateY()`, `translateZ()`
-* `rotate()`, `rotateX()`, `rotateY()`, `rotateZ()`
-* `scale()`, `scaleX()`, `scaleY()`
-* `skew()`, `skewX()`, `skewY()`
-* `matrix()`, `matrix3d()`
-* `perspective()`
-
-## 12.8 Other Useful Functions
-
-* `repeat()` — Grid Track Repeat
-* `minmax()` — Grid Track-এর Minimum ও Maximum
-* `fit-content()` — Content-aware Sizing
-* `counter()`, `counters()` — Generated Counter
-* `cubic-bezier()`, `steps()` — Timing Function
-* `element()` — কিছু Context-এ Element Rendering; Support সীমিত
-* `env()` — Environment Variable
-* `image-set()` — Resolution অনুযায়ী Image নির্বাচন
-* `cross-fade()` — Image Blend; Support যাচাই করুন
-
-## Best Practices
-
-* Function-এর Argument ও Unit সঠিকভাবে দিন।
-* জটিল Calculation ছোট ছোট Rule-এ ভাগ করুন।
-* Experimental বা কম সমর্থিত Function-এর জন্য Compatibility যাচাই করুন।
-* `clamp()` দিয়ে Fluid Typography ও Spacing অনুশীলন করুন।
-
-## সারসংক্ষেপ
-
-CSS Function Value তৈরি, হিসাব, Color Mixing, Gradient, Transform এবং Layout Control-এ সাহায্য করে। `calc()`, `min()`, `max()`, `clamp()`, `var()` এবং `url()` বিশেষভাবে গুরুত্বপূর্ণ।
+## Practice Tasks
+1. calc() দিয়ে responsive container বানাও।
+2. clamp() দিয়ে heading scale করো।
+3. color-mix() দিয়ে tint তৈরি করো।
+4. attr() দিয়ে data attribute tooltip তৈরি করো।
+5. Gradient ও Transform Function একসাথে ব্যবহার করো।
 
 ## References
-
-* [MDN — CSS Functions](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Functions)
+- [MDN — CSS Functions](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Values_and_Units/CSS_Value_Functions)
+- [MDN — CSS Values Reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference#functions)
+- [MDN — calc()](https://developer.mozilla.org/en-US/docs/Web/CSS/calc)
+- [MDN — color-mix()](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix)
