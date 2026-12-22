@@ -1,132 +1,105 @@
-# > 8. CSS Variables
+# > 8. CSS Variables (Custom Properties)
 
-CSS Variables-এর আনুষ্ঠানিক নাম **CSS Custom Properties**। এগুলোতে কোনো Value সংরক্ষণ করে পরে `var()` Function-এর মাধ্যমে ব্যবহার করা যায়। বড় Project-এ Color, Spacing, Font এবং Theme ধারাবাহিক রাখতে এটি খুব উপকারী।
-
-## 8.1 Variable Declaration
-
-Custom Property-এর নাম দুটি Hyphen (`--`) দিয়ে শুরু হয়।
-
+## 8.1 CSS Variable কী?
+CSS Custom Properties হলো reusable value সংরক্ষণের ব্যবস্থা। নামের শুরুতে দুটি Hyphen `--` থাকে এবং value ব্যবহার করতে `var()` লাগে।
 ```css
 :root {
-    --primary-color: #2563eb;
-    --main-spacing: 1rem;
-    --border-radius: 10px;
+  --brand-color: #2457c5;
+  --space: 1rem;
+}
+.button {
+  background: var(--brand-color);
+  padding: var(--space);
 }
 ```
 
-## 8.2 Variable ব্যবহার
-
-```css
-button {
-    background-color: var(--primary-color);
-    padding: var(--main-spacing);
-    border-radius: var(--border-radius);
-}
-```
-
-## 8.3 Global Variables
-
-`:root` হলো Document-এর Root Element Selector। এখানে Declare করা Custom Property সাধারণত Document-এর Descendant-দের কাছে Inherit হয়।
-
+## 8.2 :root ও Global Variables
+:root হলো Document-এর root Element-এর pseudo-class; HTML Document-এ সাধারণত html-কে match করে। এখানে declare করা Custom Property সাধারণত descendants-এ inherit হয়।
 ```css
 :root {
-    --text-color: #222;
-    --surface-color: #fff;
+  --font-body: system-ui, sans-serif;
+  --color-text: #202124;
+  --radius-card: .75rem;
 }
-
-body {
-    color: var(--text-color);
-    background: var(--surface-color);
-}
+body { font-family: var(--font-body); color: var(--color-text); }
+.card { border-radius: var(--radius-card); }
 ```
 
-## 8.4 Local Variables
-
-কোনো নির্দিষ্ট Selector-এর মধ্যে Variable Declare করলে তা সেই Element ও তার Descendant-দের জন্য উপলব্ধ হয়।
-
+## 8.3 Local Variables ও Scope
+কোনো নির্দিষ্ট Selector-এ declare করলে সেটি সেই Element ও তার descendants-এ cascade/inherit করে।
 ```css
 .card {
-    --card-padding: 1.25rem;
-    padding: var(--card-padding);
+  --card-accent: teal;
+  border-top: 4px solid var(--card-accent);
 }
-
-.card.compact {
-    --card-padding: 0.75rem;
-}
+.card a { color: var(--card-accent); }
 ```
 
-## 8.5 Fallback Value
-
-Variable পাওয়া না গেলে Fallback Value ব্যবহার করা যায়।
-
+## 8.4 Fallback Value
 ```css
-.title {
-    color: var(--heading-color, navy);
-}
+.title { color: var(--heading-color, #222); }
 ```
+Variable unavailable বা invalid হলে fallback ব্যবহার হতে পারে। তবে variable defined থাকলেও তার substituted value target Property-তে invalid হলে fallback স্বয়ংক্রিয়ভাবে আবার চেষ্টা হয় না।
 
-Fallback নিজেও অন্য Variable হতে পারে:
-
-```css
-color: var(--primary, var(--fallback, black));
-```
-
-## 8.6 Theme Switching
-
+## 8.5 Theme Switching
 ```css
 :root {
-    --page-bg: #ffffff;
-    --page-text: #1f2937;
+  color-scheme: light;
+  --surface: white;
+  --text: #222;
 }
-
 [data-theme="dark"] {
-    --page-bg: #111827;
-    --page-text: #f9fafb;
+  color-scheme: dark;
+  --surface: #171717;
+  --text: #f5f5f5;
 }
+body { background: var(--surface); color: var(--text); }
+```
+HTML-এর root বা wrapper-এ data-theme="dark" দিলে values বদলাবে। JavaScript দিয়ে attribute পরিবর্তন করা যায়; CSS variable নিজে JavaScript নয়।
 
-body {
-    background: var(--page-bg);
-    color: var(--page-text);
-}
+## 8.6 Variables ও Cascade
+Custom Properties case-sensitive। এগুলো সাধারণ CSS Property-এর মতো Cascade ও Inheritance অনুসরণ করে এবং runtime-এ resolve হয়।
+```css
+:root { --gap: 1rem; }
+.compact { --gap: .5rem; }
+.list { display: grid; gap: var(--gap); }
 ```
 
-JavaScript বা HTML Attribute পরিবর্তন করে Theme বদলানো যায়; CSS Variables নিজে JavaScript চালায় না।
-
-## 8.7 Custom Properties-এর বৈশিষ্ট্য
-
-* নাম Case-sensitive।
-* Cascade ও Inheritance অনুসরণ করে।
-* সাধারণ Custom Property-এর Value Token Stream হিসেবে সংরক্ষিত হয়।
-* `var()` দিয়ে Value স্থানে ব্যবহার করা হয়।
-* Invalid বা Missing Variable-এর জন্য Fallback দেওয়া যায়।
-
-## 8.8 @property দিয়ে Registration
-
-`@property` Custom Property-এর Syntax, Inheritance এবং Initial Value নির্ধারণ করতে পারে।
-
+## 8.7 @property দিয়ে Registration
 ```css
 @property --progress {
-    syntax: "<number>";
-    inherits: false;
-    initial-value: 0;
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
 }
 ```
+@property Custom Property-এর Syntax, Inheritance ও Initial Value নির্ধারণ করতে পারে; typed animation use case-এ উপকারী। Browser support যাচাই করো।
 
-এতে Browser Variable-এর Type সম্পর্কে জানতে পারে এবং কিছু ক্ষেত্রে Smooth Animation সম্ভব হয়। Browser Support যাচাই করুন।
+## 8.8 Naming Convention
+- `--color-primary`
+- `--space-2`
+- `--font-heading`
+- `--radius-card`
+- `--shadow-popover`
+
+একই Design Token-এর জন্য consistent naming রাখো।
 
 ## Best Practices
+1. Repeated value Custom Property-তে রাখো।
+2. Global Token :root-এ, Component-specific Token Component-এ রাখো।
+3. অর্থবহ নাম দাও।
+4. অপ্রয়োজনীয় variable তৈরি কোরো না।
+5. দরকারে fallback দাও।
+6. Theme-এ contrast পরীক্ষা করো।
 
-* Design Token `:root`-এ রাখুন।
-* অর্থবহ নাম দিন: `--color-primary`, `--space-md`।
-* Component-specific Variable Component-এর Scope-এ রাখুন।
-* Fallback ব্যবহার করুন যেখানে Missing Value-এর সম্ভাবনা আছে।
-* Theme-এর জন্য একই Token নাম পুনরায় ব্যবহার করুন।
-
-## সারসংক্ষেপ
-
-CSS Variables বা Custom Properties দিয়ে Reusable Design Value তৈরি করা যায়। `:root`-এ Global Token, Component-এ Local Token এবং `var()`-এর Fallback ব্যবহার করে Maintainable CSS লেখা সম্ভব।
+## Practice Tasks
+1. Color, spacing, radius ও font token বানাও।
+2. Card-এ local variable override করো।
+3. Light/Dark theme তৈরি করো।
+4. @property দিয়ে numeric variable animate করো।
 
 ## References
-
-* [MDN — Using CSS Custom Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascading_variables/Using_CSS_custom_properties)
-* [MDN — @property](https://developer.mozilla.org/en-US/docs/Web/CSS/@property)
+- [MDN — Using CSS Custom Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascading_variables/Using_CSS_custom_properties)
+- [MDN — var()](https://developer.mozilla.org/en-US/docs/Web/CSS/var)
+- [MDN — @property](https://developer.mozilla.org/en-US/docs/Web/CSS/@property)
+- [web.dev — Custom properties](https://web.dev/learn/css/custom-properties/)
