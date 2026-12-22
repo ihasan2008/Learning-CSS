@@ -1,7 +1,5 @@
 # CSS — Cascading Style Sheets
 
-**A beginner-friendly, structured CSS learning repository covering CSS fundamentals, syntax, selectors, properties, units, colors, values, variables, responsive design, layouts, effects, functions, at-rules, and advanced CSS—with practical examples, exercises, and learning resources.**
-
 > A structured roadmap for learning CSS, understanding web page design, and practicing modern frontend development.
 
 CSS হলো Web Development-এর একটি গুরুত্বপূর্ণ technology। HTML দিয়ে webpage-এর structure ও content তৈরি করা হয়, আর CSS দিয়ে সেই content-এর color, size, spacing, layout, typography, responsive behavior এবং visual design নিয়ন্ত্রণ করা হয়।
@@ -10,15 +8,15 @@ CSS হলো Web Development-এর একটি গুরুত্বপূর
 
 ## 📚 Table of Contents
 
-1. [CSS Basics](01-CSS-Basics/CSS-Basics.md)
-2. [CSS Syntax](02-CSS-Syntax/CSS-Syntax.md)
-3. [CSS Selectors](03-CSS-Selectors/CSS-Selectors.md)
-4. [CSS Properties](04-CSS-Properties/CSS-Properties.md)
-5. [CSS Units](05-CSS-Units/CSS-Units.md)
-6. [CSS Colors](06-CSS-Colors/CSS-Colors.md)
-7. [CSS Values](07-CSS-Values/CSS-Values.md)
-8. [CSS Variables](08-CSS-Variables/CSS-Variables.md)
-9. [Responsive Design](09-CSS-Responsive-Design/CSS-Responsive-Design.md)
+01. [CSS Basics](01-CSS-Basics/CSS-Basics.md)
+02. [CSS Syntax](02-CSS-Syntax/CSS-Syntax.md)
+03. [CSS Selectors](03-CSS-Selectors/CSS-Selectors.md)
+04. [CSS Properties](04-CSS-Properties/CSS-Properties.md)
+05. [CSS Units](05-CSS-Units/CSS-Units.md)
+06. [CSS Colors](06-CSS-Colors/CSS-Colors.md)
+07. [CSS Values](07-CSS-Values/CSS-Values.md)
+08. [CSS Variables](08-CSS-Variables/CSS-Variables.md)
+09. [CSS Responsive Design](09-CSS-Responsive-Design/CSS-Responsive-Design.md)
 10. [CSS Layout](10-CSS-Layout/CSS-Layout.md)
 11. [CSS Effects](11-CSS-Effects/CSS-Effects.md)
 12. [CSS Functions](12-CSS-Functions/CSS-Functions.md)
@@ -27,28 +25,28 @@ CSS হলো Web Development-এর একটি গুরুত্বপূর
 
 ---
 
-# 1. CSS Basics
+# 01. CSS Basics
 
-* [ ] **1.1** What is CSS?
-* [ ] **1.2** CSS-এর Full Form
-* [ ] **1.3** Style Sheet Language কী?
-* [ ] **1.4** CSS-এর কাজ ও ব্যবহার
-* [ ] **1.5** HTML এবং CSS-এর সম্পর্ক
-* [ ] **1.6** CSS কীভাবে কাজ করে?
-* [ ] **1.7** Browser কীভাবে CSS render করে?
-* [ ] **1.8** CSS History এবং Evolution
-* [ ] **1.9** CSS Modules ও Versions
-* [ ] **1.10** CSS File Extension
-* [ ] **1.11** CSS লেখার পদ্ধতি
-* [ ] **1.12** Inline, Internal ও External CSS
-* [ ] **1.13** CSS Editor এবং Browser
-* [ ] **1.14** Browser Developer Tools
-* [ ] **1.15** CSS শেখার প্রয়োজনীয়তা
-* [ ] **1.16** CSS শেখার আগে HTML knowledge
-* [ ] **1.17** CSS Best Practices
-* [ ] **1.18** Next Learning Steps
+* [x] **1.1** What is CSS?
+* [x] **1.2** CSS-এর Full Form
+* [x] **1.3** Style Sheet Language কী?
+* [x] **1.4** CSS-এর কাজ ও ব্যবহার
+* [x] **1.5** HTML এবং CSS-এর সম্পর্ক
+* [x] **1.6** CSS কীভাবে কাজ করে?
+* [x] **1.7** Browser কীভাবে CSS render করে?
+* [x] **1.8** CSS History এবং Evolution
+* [x] **1.9** CSS Modules ও Versions
+* [x] **1.10** CSS File Extension
+* [x] **1.11** CSS লেখার পদ্ধতি
+* [x] **1.12** Inline, Internal ও External CSS
+* [x] **1.13** CSS Editor এবং Browser
+* [x] **1.14** Browser Developer Tools
+* [x] **1.15** CSS শেখার প্রয়োজনীয়তা
+* [x] **1.16** CSS শেখার আগে HTML knowledge
+* [x] **1.17** CSS Best Practices
+* [x] **1.18** Next Learning Steps
 
-# 2. CSS Syntax
+# 02. CSS Syntax
 
 * [ ] **2.1** CSS Syntax কী?
 * [ ] **2.2** CSS Rule Set
@@ -65,7 +63,7 @@ CSS হলো Web Development-এর একটি গুরুত্বপূর
 * [ ] **2.13** CSS Syntax Errors
 * [ ] **2.14** CSS Writing Best Practices
 
-# 3. CSS Selectors
+# 03. CSS Selectors
 
 * [ ] **3.1** Selector কী?
 * [ ] **3.2** Universal Selector
@@ -88,7 +86,7 @@ CSS হলো Web Development-এর একটি গুরুত্বপূর
 * [ ] **3.19** Selector Best Practices
 * [ ] **3.20** Selector Practice
 
-# 4. CSS Properties
+# 04. CSS Properties
 
 * [ ] **4.1** CSS Property কী?
 * [ ] **4.2** Text Properties
@@ -116,7 +114,7 @@ CSS হলো Web Development-এর একটি গুরুত্বপূর
 * [ ] **4.24** Miscellaneous Properties
 * [ ] **4.25** Property Reference ও Practice
 
-# 5. CSS Units
+# 05. CSS Units
 
 * [ ] **5.1** CSS Unit কী?
 * [ ] **5.2** Absolute Units
@@ -131,7 +129,7 @@ CSS হলো Web Development-এর একটি গুরুত্বপূর
 * [ ] **5.11** কোন ক্ষেত্রে কোন Unit?
 * [ ] **5.12** Unit Conversion ও Practice
 
-# 6. CSS Colors
+# 06. CSS Colors
 
 * [ ] **6.1** CSS Color কী?
 * [ ] **6.2** Named Colors
@@ -146,7 +144,7 @@ CSS হলো Web Development-এর একটি গুরুত্বপূর
 * [ ] **6.11** Color Palette তৈরি
 * [ ] **6.12** Color Practice
 
-# 7. CSS Values
+# 07. CSS Values
 
 * [ ] **7.1** CSS Value কী?
 * [ ] **7.2** Keyword Values
@@ -163,7 +161,7 @@ CSS হলো Web Development-এর একটি গুরুত্বপূর
 * [ ] **7.13** var() Values
 * [ ] **7.14** Value Errors ও Practice
 
-# 8. CSS Variables
+# 08. CSS Variables
 
 * [ ] **8.1** CSS Custom Properties কী?
 * [ ] **8.2** Variable Naming
@@ -179,7 +177,7 @@ CSS হলো Web Development-এর একটি গুরুত্বপূর
 * [ ] **8.12** Variables Best Practices
 * [ ] **8.13** Practice Project
 
-# 9. Responsive Design
+# 09. CSS Responsive Design
 
 * [ ] **9.1** Responsive Web Design কী?
 * [ ] **9.2** Viewport Meta Tag
@@ -364,7 +362,5 @@ CSS হলো Web Development-এর একটি গুরুত্বপূর
 - **Category:** Web Development / Frontend Development
 - **Level:** Beginner to Advanced
 - **Purpose:** Learn, Understand, Practice, Build, and Improve
-- **Repository:** [Learning-CSS](https://github.com/ihasan2008/Learning-CSS)
-- **Related Repository:** [Learning-HTML](https://github.com/ihasan2008/Learning-HTML)
 
 > **Learning Loop:** Read → Understand → Write → Run → Inspect → Practice → Build → Improve → Repeat.
