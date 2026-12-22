@@ -1,4 +1,4 @@
-# অধ্যায় 02 — CSS Syntax
+# Topic 02 — CSS Syntax
 
 ## 1. CSS Syntax কী?
 
