@@ -1,4 +1,4 @@
-# অধ্যায় 08 — CSS Variables (Custom Properties)
+# Topic 08 — CSS Variables (Custom Properties)
 
 ## 1. CSS Variable কী?
 
