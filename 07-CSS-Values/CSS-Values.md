@@ -1,4 +1,4 @@
-# অধ্যায় 07 — CSS Values
+# Topic 07 — CSS Values
 
 ## 1. CSS Value কী?
 
@@ -148,7 +148,7 @@ button {
 }
 ~~~
 
-যদি --button-text valid custom property value না থাকে, fallback white ব্যবহৃত হবে। Variable-এর বিস্তারিত অধ্যায় 08-এ।
+যদি --button-text valid custom property value না থাকে, fallback white ব্যবহৃত হবে। Variable-এর বিস্তারিত Topic 08-এ।
 
 ## 9. URL ও Image Values
 
