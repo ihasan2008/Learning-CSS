@@ -1,93 +1,217 @@
-# > 7. CSS Values
+# অধ্যায় 07 — CSS Values
 
-## 7.1 CSS Value কী?
-Declaration-এর Colon-এর পর Property-এর যে মান লেখা হয় সেটি Value। প্রতিটি Property নির্দিষ্ট ধরনের Value গ্রহণ করে—Color, Length, Number, Keyword, URL বা Function।
+## 1. CSS Value কী?
 
-```css
+CSS property-এর পরে যে মান দেওয়া হয় সেটিই value। যেমন:
+
+~~~css
 .card {
-  width: 20rem;       /* length */
-  opacity: 0.9;       /* number */
-  color: navy;        /* color */
-  display: grid;      /* keyword */
-  margin: auto;       /* keyword */
+  width: 300px;
+  color: blue;
+  display: flex;
 }
-```
+~~~
 
-## 7.2 Common Value Types
-| Type | Example |
-|---|---|
-| Length | `12px`, `2rem` |
-| Percentage | `50%` |
-| Number | `1.5`, `700` |
-| Color | `tomato`, `#123456` |
-| Keyword | `auto`, `none`, `solid` |
-| URL | `url("../image.png")` |
-| Function | `calc(100% - 2rem)` |
-| String | `"Open Sans"` |
+এখানে 300px, blue ও flex হলো value। Property অনুযায়ী valid value আলাদা হয়। width-এ color দেওয়া যাবে না; color-এ 300px দেওয়া যাবে না।
 
-## 7.3 auto
-auto-এর অর্থ Property অনুযায়ী বদলায়। Width-এ available space বা intrinsic sizing behavior, margin-এ automatic distribution, Grid/Flex-এ auto sizing—সব একই অর্থ নয়।
-```css
-.container { width: auto; }
-.center {
-  width: min(100% - 2rem, 60rem);
+## 2. Value-এর সাধারণ ধরন
+
+| Value type | Example | কোথায় দেখা যায় |
+|---|---|---|
+| Keyword | auto, none, block | অনেক property |
+| Length | 20px, 2rem | size ও spacing |
+| Percentage | 50% | relative sizing |
+| Number | 1.5, 700 | opacity, line-height, weight |
+| Color | red, #fff, rgb(...) | color properties |
+| URL | url("image.png") | image/resource |
+| Function | calc(), clamp() | calculation ও dynamic values |
+| String | "Open" | content ও font family |
+
+প্রতিটি property-এর documentation-এ accepted value type উল্লেখ থাকে।
+
+## 3. auto কী?
+
+auto হলো keyword; এর অর্থ property অনুযায়ী browser বা layout algorithm size/behavior নির্ধারণ করবে।
+
+~~~css
+.container {
+  width: auto;
   margin-inline: auto;
 }
-```
+~~~
 
-## 7.4 CSS-wide Keywords
+width: auto block element-কে available inline space ব্যবহার করতে দিতে পারে। margin-inline: auto নির্দিষ্ট width-এর block element-কে মাঝখানে রাখতে পারে।
 
-- `initial`: Property-কে specification-defined initial value-এ ফিরিয়ে দেয়।
-- `inherit`: Parent-এর computed value inherit করে।
-- `unset`: Property inherited হলে inherit, না হলে initial-এর মতো।
-- `revert`: বর্তমান Cascade Origin-এর style rollback করে আগের origin-এর উপযুক্ত value ব্যবহার করে।
-- `revert-layer`: বর্তমান Cascade Layer-এর Declaration rollback করে আগের layer/পর্যায়ের value বিবেচনা করে।
+auto সব property-তে একই অর্থ দেয় না। তাই যে property-তে ব্যবহার করছ তার নিয়ম পড়বে।
 
-```css
-.child { color: inherit; }
-.reset { all: initial; }
-```
-সতর্কতা: `all` shorthand custom properties ও কিছু বিশেষ property বাদে অনেক property reset করে।
+## 4. CSS-wide keywords
 
-## 7.5 calc()
-```css
-.sidebar { width: calc(100% - 18rem); }
-```
-Compatible unit-এর calculation করা যায়। Arithmetic operator-এর চারপাশে whitespace রাখো: `calc(100% - 2rem)`।
+### initial
+Property-কে তার specification-defined initial value দেয়।
 
-## 7.6 min(), max(), clamp()
-```css
-.container { width: min(100% - 2rem, 72rem); }
-.title { font-size: clamp(2rem, 5vw, 4rem); }
-.panel { padding: max(1rem, 3vw); }
-```
-- min(): ছোট মানটি নির্বাচন করে।
-- max(): বড় মানটি নির্বাচন করে।
-- clamp(min, preferred, max): preferred value-কে সীমার মধ্যে রাখে।
+~~~css
+.title {
+  color: initial;
+}
+~~~
 
-## 7.7 var()
-```css
-:root { --brand: #2457c5; }
-a { color: var(--brand); }
-.card { color: var(--text-color, #222); }
-```
-Custom Property ব্যবহার করে; দ্বিতীয় argument fallback।
+### inherit
+Parent-এর computed value গ্রহণ করে।
 
-## 7.8 Value Processing
-CSS Value বিভিন্ন পর্যায়ে resolve হয়—Specified, Computed, Used এবং Actual Value। উদাহরণ: `width: 50%`-এর percentage Layout-এর সময় containing block অনুযায়ী Used Value-তে রূপ নিতে পারে।
+~~~css
+.child {
+  color: inherit;
+}
+~~~
 
-## 7.9 Invalid Value
-Property unsupported বা invalid Value পেলে Declaration সাধারণত বাদ পড়ে। DevTools-এ invalid Declaration ও Computed Style দেখে কারণ খুঁজে বের করো।
+### unset
+Property inherited হলে inherit-এর মতো, না হলে initial-এর মতো কাজ করে।
 
-## Practice Tasks
-1. একই Property-তে initial, inherit, unset তুলনা করো।
-2. calc() দিয়ে viewport width থেকে spacing বাদ দাও।
-3. clamp() দিয়ে responsive font size বানাও।
-4. revert ও revert-layer নিয়ে Cascade Layer example পরীক্ষা করো।
+~~~css
+.box {
+  border-color: unset;
+}
+~~~
+
+### revert
+বর্তমান cascade origin-এর styling থেকে আগের origin-এর cascade result-এ ফিরে যায়।
+
+### revert-layer
+বর্তমান cascade layer-এর প্রভাব বাদ দিয়ে আগের layer/origin অনুযায়ী value নির্ধারণ করে।
+
+এগুলোকে একে অপরের বিকল্প মনে কোরো না; cascade-এর ভিন্ন পরিস্থিতিতে কাজে লাগে।
+
+## 5. calc() — হিসাব করা
+
+calc() CSS value-এর মধ্যে arithmetic expression লিখতে দেয়।
+
+~~~css
+.main {
+  width: calc(100% - 2rem);
+  padding: calc(1rem + 1vw);
+}
+~~~
+
+এখানে container-এর available width থেকে 2rem বাদ দেওয়া হয়েছে। calc()-এ +, -, *, / ব্যবহার করা যায়; operator-এর চারপাশে whitespace রাখা ভালো, বিশেষ করে + ও - এর ক্ষেত্রে।
+
+## 6. min() ও max()
+
+min() দেওয়া value-গুলোর মধ্যে ছোটটি নেয়; max() বড়টি নেয়।
+
+~~~css
+.container {
+  width: min(90%, 70rem);
+}
+
+.sidebar {
+  width: max(15rem, 25%);
+}
+~~~
+
+min() দিয়ে content-এর maximum width সীমাবদ্ধ করা যায়। max() দিয়ে minimum size নিশ্চিত করা যায়।
+
+## 7. clamp()
+
+clamp(minimum, preferred, maximum) value-কে একটি সীমার মধ্যে রাখে।
+
+~~~css
+h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+~~~
+
+- 2rem হলো minimum।
+- 5vw হলো preferred fluid value।
+- 4rem হলো maximum।
+
+Screen ছোট-বড় হলে font fluidভাবে পরিবর্তিত হবে, কিন্তু minimum-এর নিচে বা maximum-এর ওপরে যাবে না।
+
+## 8. var() ও Custom Property
+
+var() custom property-এর value পড়ে।
+
+~~~css
+:root {
+  --main-color: royalblue;
+}
+
+button {
+  background: var(--main-color);
+}
+~~~
+
+Fallback দেওয়া যায়:
+
+~~~css
+button {
+  color: var(--button-text, white);
+}
+~~~
+
+যদি --button-text valid custom property value না থাকে, fallback white ব্যবহৃত হবে। Variable-এর বিস্তারিত অধ্যায় 08-এ।
+
+## 9. URL ও Image Values
+
+~~~css
+.hero {
+  background-image: url("../images/hero.jpg");
+}
+~~~
+
+url() দিয়ে external বা local resource reference করা হয়। Relative URL সাধারণত stylesheet file-এর location-এর তুলনায় resolve হয়, HTML file-এর তুলনায় নয়—এটি নতুনদের সাধারণ ভুলের একটি কারণ।
+
+## 10. Gradient Values
+
+Gradient হলো CSS image value; আলাদা image file ছাড়াই color transition তৈরি করে।
+
+~~~css
+.banner {
+  background-image: linear-gradient(90deg, #1d4ed8, #9333ea);
+}
+~~~
+
+আরও function: radial-gradient(), conic-gradient(), repeating-linear-gradient()।
+
+## 11. Function value কীভাবে পড়বে?
+
+একটি function-এর নামের পরে parentheses-এর ভেতরে argument থাকে। যেমন:
+
+~~~css
+.card {
+  width: min(100% - 2rem, 60rem);
+  color: rgb(20 40 80 / 90%);
+  transform: translateX(10px) rotate(2deg);
+}
+~~~
+
+- min() width-এর সীমা নির্ধারণ করে।
+- rgb() color তৈরি করে।
+- translateX() ও rotate() transform নির্ধারণ করে।
+
+## 12. Computed ও Used Values-এর ধারণা
+
+CSS value cascade এবং inheritance-এর পরে computed value-তে রূপ নেয়। Layout-এর সময় কিছু value ব্যবহৃত বা resolved হয়; screen-এ render হওয়ার ফল আরও নির্দিষ্ট হতে পারে। DevTools-এর Computed panel final computed property দেখতে সাহায্য করে।
+
+## 13. Common Mistakes
+- ভুল property-তে value ব্যবহার।
+- length প্রয়োজন অথচ unit না দেওয়া।
+- calc() expression-এ + বা - operator-এর পাশে whitespace না রাখা।
+- min(), max(), clamp()-এর argument order ভুল।
+- variable fallback-কে সব ধরনের invalid value-এর universal fix মনে করা।
+- url() path ভুল বোঝা।
+
+## 14. Practice
+1. width: calc(100% - 40px) দিয়ে responsive box বানাও।
+2. min() দিয়ে maximum width দাও।
+3. max() দিয়ে minimum card width দাও।
+4. clamp() দিয়ে heading responsive করো।
+5. initial, inherit ও unset পরীক্ষা করো।
+6. url() দিয়ে background image যোগ করো।
 
 ## References
 - [MDN — CSS Values and Units](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Values_and_Units)
-- [MDN — CSS-wide keywords](https://developer.mozilla.org/en-US/docs/Web/CSS/Value_definition_syntax#css-wide_keywords)
+- [MDN — CSS-wide keywords](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Values_and_Units/CSS_Value_Functions)
 - [MDN — calc()](https://developer.mozilla.org/en-US/docs/Web/CSS/calc)
 - [MDN — min()](https://developer.mozilla.org/en-US/docs/Web/CSS/min)
+- [MDN — max()](https://developer.mozilla.org/en-US/docs/Web/CSS/max)
 - [MDN — clamp()](https://developer.mozilla.org/en-US/docs/Web/CSS/clamp)
