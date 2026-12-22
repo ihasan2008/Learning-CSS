@@ -1,4 +1,4 @@
-# অধ্যায় 11 — CSS Effects
+# Topic 11 — CSS Effects
 
 ## 1. CSS Effects কী?
 CSS Effects হলো visual treatment, যা element-কে depth, color transition, movement বা special appearance দেয়। যেমন shadow, gradient, transform, transition, animation, filter ও masking। Effect-এর উদ্দেশ্য hierarchy ও visual feedback তৈরি করা; অতিরিক্ত effect readability ও performance খারাপ করতে পারে।
