@@ -1,5 +1,7 @@
 # CSS — Cascading Style Sheets
 
+**A beginner-friendly, structured CSS learning repository covering CSS fundamentals, syntax, selectors, properties, units, colors, values, variables, responsive design, layouts, effects, functions, at-rules, and advanced CSS—with practical examples, exercises, and learning resources.**
+
 > A structured roadmap for learning CSS, understanding web page design, and practicing modern frontend development.
 
 CSS হলো Web Development-এর একটি গুরুত্বপূর্ণ technology। HTML দিয়ে webpage-এর structure ও content তৈরি করা হয়, আর CSS দিয়ে সেই content-এর color, size, spacing, layout, typography, responsive behavior এবং visual design নিয়ন্ত্রণ করা হয়।
