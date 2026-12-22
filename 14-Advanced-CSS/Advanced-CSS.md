@@ -1,175 +1,151 @@
 # > 14. Advanced CSS
 
-Advanced CSS হলো CSS-এর এমন বিষয়গুলো, যেগুলো দিয়ে বড় Project-এর Styling Architecture, Browser Rendering, Complex Layout, Accessibility, Maintainability এবং Performance আরও ভালোভাবে নিয়ন্ত্রণ করা যায়।
+এই অধ্যায়ে CSS-এর এমন বিষয়গুলো আলোচনা করা হয়েছে যেগুলো বড় Project, reusable Component, maintainable Design System এবং জটিল UI তৈরি করতে সাহায্য করে। এগুলো শেখার আগে Syntax, Selectors, Box Model, Flexbox, Grid ও Responsive Design ভালোভাবে জানা দরকার।
 
-## 14.1 Cascade
-
-একই Element-এর জন্য একাধিক Declaration প্রযোজ্য হলে Browser Cascade অনুযায়ী Winning Declaration নির্ধারণ করে। Cascade-এ Origin, Importance, Cascade Layer, Specificity এবং Source Order গুরুত্বপূর্ণ।
-
-## 14.2 Specificity in Depth
-
-সাধারণ Selector Specificity তুলনা:
-
-* ID Selector
-* Class, Attribute ও Pseudo-Class
-* Type ও Pseudo-Element
-
-`:where()`-এর Specificity শূন্য। `:is()`, `:not()` ও `:has()` তাদের Argument List-এর সর্বোচ্চ Specificity গ্রহণ করে। `!important` Specificity বাড়ায় না; এটি Cascade-এর Importance ধাপ পরিবর্তন করে।
-
-## 14.3 Inheritance
-
-কিছু Property Parent থেকে Child-এ Inherit হয়; যেমন `color` ও `font-family`। অন্যগুলো সাধারণত Inherit হয় না; যেমন `margin` ও `border`। প্রয়োজন হলে `inherit`, `initial`, `unset` ব্যবহার করুন।
-
-## 14.4 Box Model
-
-প্রতিটি Element-এর Box Model:
-
-```text
-Margin
- └─ Border
-     └─ Padding
-         └─ Content
-```
-
+## 14.1 Cascade, Specificity ও Inheritance
+CSS conflict resolve করার সময় Cascade শুধু source order দেখে না। Origin, Importance, Cascade Layer, Specificity, Scoping proximity (যেখানে প্রযোজ্য) এবং Source Order বিবেচিত হয়।
 ```css
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
+@layer base, components, utilities;
+@layer base { .button { color: black; } }
+@layer components { .button { color: blue; } }
+@layer utilities { .text-red { color: red; } }
 ```
+Normal declarations-এ পরের layer সাধারণত আগের layer-এর চেয়ে priority পায়। Important Declaration-এর layer ordering উল্টো।
 
-## 14.5 Stacking Context ও z-index
+## 14.2 Stacking Context ও Containing Block
+z-index সব Element-কে এক global plane-এ সাজায় না। Opacity, transform, filter, isolation, positioned Element ও অন্যান্য Property নতুন Stacking Context তৈরি করতে পারে। DevTools দিয়ে ancestor chain পরীক্ষা করো। Containing Block নির্ধারণ করে absolute/fixed positioned Element-এর offsets কোন box-এর তুলনায় হিসাব হবে।
 
-`z-index` সব Element-এর মধ্যে একটি Global Number Ranking নয়। বিভিন্ন Property যেমন Positioned Element-এর z-index, Transform, Opacity (1-এর কম), Filter এবং Isolation নতুন Stacking Context তৈরি করতে পারে। Child-এর z-index Parent Stacking Context-এর বাইরে বের হতে পারে না।
-
-## 14.6 Logical Properties ও Writing Modes
-
-`margin-inline`, `padding-block`, `border-inline-start`, `inset-block` Writing Direction-নির্ভর। International Layout ও Right-to-Left Language সমর্থনে এগুলো উপকারী।
-
-## 14.7 CSS Nesting
-
-আধুনিক CSS-এ Rule-এর ভিতরে Rule লেখা যায়।
-
+## 14.3 CSS Nesting
 ```css
 .card {
-    padding: 1rem;
-
-    & .title {
-        font-size: 1.25rem;
-    }
-
-    &:hover {
-        box-shadow: 0 8px 20px rgb(0 0 0 / 12%);
-    }
+  padding: 1rem;
+  & h2 { margin-block-start: 0; }
+  &:hover { box-shadow: 0 8px 24px rgb(0 0 0 / 12%); }
 }
 ```
+Nesting code সংগঠিত করে; অতিরিক্ত গভীর nesting Specificity ও readability খারাপ করতে পারে। Browser support যাচাই করো।
 
-Target Browser Support যাচাই করুন; অতিরিক্ত Nesting এড়িয়ে চলুন।
-
-## 14.8 Cascade Layers
-
-`@layer` দিয়ে Reset, Base, Components এবং Utilities-এর Priority পরিকল্পনা করা যায়।
-
+## 14.4 Container Queries
 ```css
-@layer reset, base, components, utilities;
-```
-
-Layer Order ইচ্ছাকৃতভাবে নির্ধারণ করুন; Normal Declaration ও Important Declaration-এর Layer Order আলাদা Cascade Rule অনুসরণ করে।
-
-## 14.9 Scope
-
-`@scope` নির্দিষ্ট DOM Subtree-এর মধ্যে Selector-এর প্রভাব সীমাবদ্ধ করতে পারে।
-
-```css
-@scope (.profile-card) {
-    h2 { color: navy; }
+.product-card-wrapper { container-type: inline-size; }
+.product-card { display: block; }
+@container (width >= 32rem) {
+  .product-card {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+  }
 }
 ```
+Component-এর নিজের available space অনুযায়ী layout বদলায়; viewport size-এর উপর নির্ভর করতে হয় না।
 
-## 14.10 Container Queries
-
-Component-এর Parent Container-এর Size অনুযায়ী Component Style পরিবর্তন করুন। এটি Reusable Component Design-এ কার্যকর।
-
-## 14.11 Scroll-driven Animations
-
-Scroll Position বা View Progress-এর সাথে Animation যুক্ত করা যায়। এটি সব Browser-এ সমানভাবে সমর্থিত নাও হতে পারে; Progressive Enhancement ব্যবহার করুন।
-
-## 14.12 View Transitions
-
-View Transition API-এর সাথে CSS ব্যবহার করে Page বা DOM State পরিবর্তনের মধ্যে Transition তৈরি করা যায়। API Support ও Navigation Context যাচাই করা জরুরি।
-
-## 14.13 CSS Architecture
-
-বড় Project-এ CSS সংগঠিত রাখার কিছু পদ্ধতি:
-
-* **BEM:** Block, Element, Modifier Naming।
-* **Utility Classes:** ছোট Reusable Class।
-* **Component CSS:** Component অনুযায়ী Style।
-* **Design Tokens:** Color, Spacing, Typography Variables।
-* **Layering:** Reset, Base, Layout, Components, Utilities।
-
-একটি Naming Example:
-
+## 14.5 Logical Properties ও Writing Modes
 ```css
-.product-card {}
-.product-card__title {}
-.product-card--featured {}
+.article {
+  padding-block: 1rem;
+  padding-inline: 1.5rem;
+  margin-inline: auto;
+  border-inline-start: 4px solid royalblue;
+}
 ```
+Left/Right-এর বদলে Inline/Block direction অনুযায়ী layout লেখো। RTL language ও vertical writing mode-এ এটি robust।
 
-## 14.14 Accessibility
+## 14.6 Custom Properties ও Design Tokens
+Design Token হলো reusable design decision—color, spacing, radius, typography, shadow।
+```css
+:root {
+  --color-brand: #2457c5;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: 1rem;
+  --radius-md: .75rem;
+}
+```
+Theme, dark mode ও component variation-এ token কাজে লাগে। @property দিয়ে Custom Property typed/registered করা যায়।
 
-* যথেষ্ট Text Contrast রাখুন।
-* Keyboard Focus স্পষ্ট রাখুন।
-* শুধু Color দিয়ে State বোঝাবেন না।
-* Reduced Motion Preference সমর্থন করুন।
-* Text Zoom ও Reflow পরীক্ষা করুন।
-* Interactive Element-এর Focus Outline অকারণে সরাবেন না।
+## 14.7 @scope
+```css
+@scope (.article) {
+  h2 { color: #2457c5; }
+  p { line-height: 1.7; }
+}
+```
+@scope নির্দিষ্ট DOM subtree-তে style সীমাবদ্ধ করতে পারে। Scope proximity Cascade-এ প্রভাব ফেলতে পারে; support যাচাই করো।
 
-## 14.15 Performance
+## 14.8 Scroll Snap ও Scroll-driven Animation
+```css
+.gallery {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.gallery > * {
+  flex: 0 0 85%;
+  scroll-snap-align: start;
+}
+```
+Scroll-driven animation scroll/timeline progress-এর সাথে animation যুক্ত করতে পারে। এটি modern feature; compatibility ও fallback যাচাই করো।
 
-* অপ্রয়োজনীয় CSS বাদ দিন।
-* Duplicate ও Unused Rule কমান।
-* Critical Rendering Path বিবেচনা করুন।
-* বড় Animation-এ Layout-triggering Property-এর বদলে উপযুক্ত ক্ষেত্রে Transform ও Opacity ব্যবহার করুন।
-* অকারণে `will-change` ব্যবহার করবেন না।
-* Font ও Image Loading Optimize করুন।
+## 14.9 View Transitions
+View Transition API page/state পরিবর্তনের সময় visual transition তৈরি করতে পারে। `::view-transition-old()` ও `::view-transition-new()` pseudo-elements দিয়ে animation style করা যায়। API ব্যবহারে JavaScript ও Browser support দরকার।
 
-## 14.16 Debugging ও Browser Compatibility
+## 14.10 CSS Architecture
+- Component-based: প্রতিটি UI component-এর নিজস্ব stylesheet।
+- Utility classes: ছোট reusable class।
+- BEM: Block__Element--Modifier naming।
+- ITCSS: CSS layer-কে abstraction/specificity অনুযায়ী সাজানো।
+- Design Tokens: Shared value centralize করা।
+- Cascade Layers: reset, base, components, utilities-এর priority নির্ধারণ।
 
-Browser DevTools দিয়ে Styles, Computed Values, Box Model, Flexbox/Grid Overlay এবং Performance পরীক্ষা করুন। MDN Compatibility Data ও Can I Use-এর মতো Reference দিয়ে Feature Support যাচাই করুন। Unsupported Feature-এর জন্য Fallback রাখুন।
+একটি Project-এ Team ও Project-এর জন্য maintainable Architecture বেছে নাও।
 
-## 14.17 Progressive Enhancement
+## 14.11 Performance Optimization
+1. অপ্রয়োজনীয় Selector ও override কমাও।
+2. Stylesheet loading ও critical CSS বুঝে ব্যবহার করো।
+3. বড় background image optimize করো।
+4. Animation-এ transform/opacity অগ্রাধিকার দাও—তবুও profile করে নিশ্চিত হও।
+5. Unused CSS কমাও।
+6. Font file ও weight সীমিত রাখো।
+7. DevTools/Lighthouse দিয়ে rendering পরীক্ষা করো।
 
-প্রথমে একটি কাজের উপযোগী Basic Experience তৈরি করুন; পরে সমর্থিত Browser-এ Advanced Feature যোগ করুন। এতে বিভিন্ন Device ও Browser-এ Website বেশি নির্ভরযোগ্য হয়।
+## 14.12 Accessibility
+- যথেষ্ট Text Contrast রাখো।
+- Keyboard Focus স্পষ্ট করো।
+- Motion preference সম্মান করো।
+- শুধু Color দিয়ে Meaning বোঝাবে না।
+- Text zoom ও reflow পরীক্ষা করো।
+- Form label ও error state পরিষ্কার রাখো।
+- Visual order যেন DOM/keyboard order-এর সাথে বিভ্রান্তিকরভাবে না মেলে।
 
-## Practice Projects
+## 14.13 Browser Compatibility ও Progressive Enhancement
+1. MDN Browser Compatibility Data দেখো।
+2. [Can I Use](https://caniuse.com/) দিয়ে support যাচাই করো।
+3. Basic fallback রাখো।
+4. Feature Query @supports ব্যবহার করো।
+5. Real Browser ও device-এ পরীক্ষা করো।
 
-1. Responsive Personal Portfolio
-2. Responsive Navigation Bar
-3. Product Card Grid
-4. Dashboard Layout
-5. Dark / Light Theme
-6. Responsive Blog Layout
-7. Animated Button Collection
-8. Accessible Form UI
-9. CSS-only Tooltip / Accordion Presentation
-10. Component Library with Design Tokens
+## 14.14 Debugging Workflow
+1. DevTools-এ Element inspect করো।
+2. Matched Rules ও Computed Style দেখো।
+3. Box Model/Layout overlay দেখো।
+4. Console error ও Network-এ stylesheet/font load পরীক্ষা করো।
+5. একবারে একটি পরিবর্তন করো।
+6. ছোট reproduction তৈরি করে সমস্যা isolate করো।
 
-## Best Practices
+## 14.15 Advanced Practice Projects
+1. Design System: Color, spacing, typography, button, card tokens।
+2. Responsive Dashboard: Grid, Flexbox, container queries।
+3. Themeable Portfolio: Custom properties ও light/dark theme।
+4. Accessible Component Library: Focus, hover, disabled, reduced motion।
+5. Editorial Layout: Logical properties, multi-column, responsive typography।
+6. Animation Showcase: Transform, transitions, keyframes, reduced-motion fallback।
 
-* CSS-এর Cascade ও Specificity বোঝার পর Architecture নির্ধারণ করুন।
-* Reusable Component ও Design Token ব্যবহার করুন।
-* Feature Support যাচাই করে Progressive Enhancement করুন।
-* Accessibility-কে পরে যোগ করা কাজ হিসেবে দেখবেন না।
-* DevTools দিয়ে বাস্তব সমস্যা খুঁজে সমাধান করুন।
-
-## সারসংক্ষেপ
-
-Advanced CSS-এ Cascade, Specificity, Inheritance, Box Model, Stacking Context, Logical Properties, Nesting, Layers, Scope, Container Queries, Animation, Architecture, Accessibility এবং Performance অন্তর্ভুক্ত। এগুলো ভালোভাবে শিখলে বড় ও Maintainable Web Interface তৈরি করা সহজ হয়।
-
-## References
-
-* [MDN — CSS](https://developer.mozilla.org/en-US/docs/Web/CSS)
-* [W3C — CSS Working Group](https://www.w3.org/Style/CSS/)
-* [web.dev — Learn CSS](https://web.dev/learn/css/)
+## References & Further Reading
+- [MDN — CSS Guides](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides)
+- [MDN — Cascade](https://developer.mozilla.org/en-US/docs/Web/CSS/Cascade)
+- [MDN — CSS Nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting)
+- [MDN — Container Queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_size_and_style_queries)
+- [MDN — Logical Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values)
+- [MDN — CSS Scroll Snap](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap)
+- [MDN — View Transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transitions_API)
+- [W3C — CSS Specifications](https://www.w3.org/Style/CSS/)
+- [web.dev — Learn CSS](https://web.dev/learn/css/)
