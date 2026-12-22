@@ -1,163 +1,434 @@
-# > 3. CSS Selectors
+# অধ্যায় 03 — CSS Selectors
 
-## 3.1 Selector কী?
+## 1. Selector কী এবং কেন লাগে?
 
-Selector হলো CSS Pattern, যা DOM-এর কোন Element-এ Rule প্রয়োগ হবে তা নির্ধারণ করে। Selector যত নির্দিষ্ট হবে, ভুল Element style হওয়ার ঝুঁকি তত কমবে।
+HTML page-এ অনেক element থাকতে পারে। CSS-কে জানাতে হয় কোন element-এ কোন style প্রয়োগ হবে। এই element খুঁজে বের করার pattern-কে **Selector** বলে।
 
-## 3.2 Basic Selectors
+~~~html
+<h1 class="title">Welcome</h1>
+<p class="description">Learn CSS step by step.</p>
+<p>Another paragraph.</p>
+~~~
 
-| Selector | উদাহরণ | নির্বাচন করে |
-|---|---|---|
-| Universal | `*` | সব Element |
-| Type | `p` | সব paragraph |
-| Class | `.card` | class card-যুক্ত Element |
-| ID | `#header` | id header-যুক্ত Element |
-| Attribute | `[disabled]` | disabled attribute-যুক্ত Element |
+~~~css
+.title {
+  color: blue;
+}
 
-```css
-* { box-sizing: border-box; }
-p { line-height: 1.6; }
-.card { padding: 1rem; }
-#main-header { background: #222; }
-input[required] { border-color: crimson; }
-```
+.description {
+  color: gray;
+}
+~~~
 
-সাধারণ styling-এর জন্য Class Selector-কে অগ্রাধিকার দাও; ID unique fragment বা scripting-এর জন্য বেশি উপযোগী।
+.title শুধু title class-যুক্ত element-কে নির্বাচন করে। Selector ভালোভাবে না জানলে page-এর নির্দিষ্ট অংশ style করা কঠিন হবে।
 
-## 3.3 Selector Grouping
+## 2. Universal Selector
 
-```css
-h1, h2, .section-title {
+~~~css
+* {
+  box-sizing: border-box;
+}
+~~~
+
+* হলো Universal Selector। এটি সব element নির্বাচন করে। সাধারণত global baseline বা reset-এর কাজে ব্যবহৃত হয়।
+
+Pseudo-element-সহ box sizing দিতে প্রচলিত pattern:
+
+~~~css
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+~~~
+
+## 3. Type Selector
+
+~~~css
+p {
+  line-height: 1.6;
+}
+
+h1 {
+  font-size: 2rem;
+}
+~~~
+
+HTML tag name লিখে সেই type-এর সব element নির্বাচন করা হয়। সব paragraph-এ একই base style দেওয়ার জন্য উপযোগী। একটি নির্দিষ্ট paragraph আলাদা করতে class ব্যবহার করো।
+
+## 4. Class Selector
+
+HTML:
+
+~~~html
+<div class="card">Product</div>
+<div class="card">Service</div>
+~~~
+
+CSS:
+
+~~~css
+.card {
+  padding: 1rem;
+  border: 1px solid #ddd;
+}
+~~~
+
+Class selector-এর আগে dot দিতে হয়। একই class অনেক element-এ ব্যবহার করা যায়। Reusable component style করার জন্য class খুব গুরুত্বপূর্ণ।
+
+একটি element-এ একাধিক class থাকতে পারে:
+
+~~~html
+<button class="button button-primary is-large">Save</button>
+~~~
+
+এখানে button-এর তিনটি class আছে; CSS-এ প্রতিটির আলাদা দায়িত্ব থাকতে পারে।
+
+## 5. ID Selector
+
+~~~html
+<header id="site-header">My Website</header>
+~~~
+
+~~~css
+#site-header {
+  background: #111827;
+  color: white;
+}
+~~~
+
+ID selector-এর আগে # দিতে হয়। একটি document-এ ID unique হওয়া উচিত। CSS styling-এ ID-এর specificity বেশি, তাই reusable style-এর জন্য সাধারণত class পছন্দ করো।
+
+## 6. Attribute Selector
+
+Attribute selector HTML attribute-এর উপস্থিতি বা value দেখে element নির্বাচন করে।
+
+~~~css
+input[required] {
+  border-color: crimson;
+}
+
+a[target="_blank"] {
+  text-decoration: underline;
+}
+
+a[href^="https"] {
+  color: green;
+}
+
+img[src$=".svg"] {
+  width: 2rem;
+}
+
+[class*="button"] {
+  cursor: pointer;
+}
+~~~
+
+| Pattern | অর্থ |
+|---|---|
+| [attr] | attribute উপস্থিত |
+| [attr="value"] | exact value |
+| [attr~="word"] | whitespace-separated list-এ word |
+| [attr|="en"] | exact en বা en- দিয়ে শুরু |
+| [attr^="start"] | value নির্দিষ্ট text দিয়ে শুরু |
+| [attr$="end"] | value নির্দিষ্ট text দিয়ে শেষ |
+| [attr*="part"] | value-তে text অংশটি আছে |
+| [attr="value" i] | case-insensitive matching |
+
+Attribute selector form, link ও data attribute style করতে কাজে লাগে।
+
+## 7. Selector Grouping
+
+~~~css
+h1,
+h2,
+.section-title {
   font-family: system-ui, sans-serif;
 }
-```
+~~~
 
-Comma-separated list প্রতিটি Selector-কে আলাদাভাবে match করে।
+Comma দিয়ে selector list তৈরি হয়। একই declaration একাধিক selector-এ প্রয়োগ হয়। Comma-র বদলে space দিলে descendant relationship বোঝায়—দুটো এক নয়।
 
-## 3.4 Combinators
+## 8. Combinators — element-এর সম্পর্ক ধরে নির্বাচন
 
-| Combinator | অর্থ | Example |
-|---|---|---|
-| Descendant (space) | যেকোনো গভীর descendant | `.menu a` |
-| Child (`>`) | সরাসরি child | `.menu > li` |
-| Next sibling (`+`) | ঠিক পরের sibling | `h2 + p` |
-| Subsequent sibling (`~`) | পরের সব matching sibling | `h2 ~ p` |
+Combinator একাধিক selector-এর মধ্যে সম্পর্ক প্রকাশ করে।
 
-```css
-article p { color: #444; }
-.list > li { margin-block: .5rem; }
-h2 + p { font-weight: 600; }
-h2 ~ p { max-width: 65ch; }
-```
+### Descendant combinator (space)
 
-## 3.5 Attribute Selectors
+~~~css
+.article p {
+  color: #444;
+}
+~~~
 
-```css
-input[required] { border-color: red; }
-a[target="_blank"] { text-decoration: underline; }
-a[href^="https"] { color: green; }
-img[src$=".svg"] { width: 2rem; }
-[class*="button"] { cursor: pointer; }
-```
+.article-এর ভেতরের যেকোনো গভীর স্তরের paragraph নির্বাচন করে। সরাসরি child হওয়া দরকার নেই।
 
-- `[attr]`: Attribute আছে।
-- `[attr="value"]`: Exact value।
-- `[attr~="word"]`: Space-separated list-এ word।
-- `[attr|="en"]`: Exact value বা hyphen-সহ prefix।
-- `[attr^="start"]`: শুরুতে মেলে।
-- `[attr$="end"]`: শেষে মেলে।
-- `[attr*="part"]`: যেকোনো স্থানে substring মেলে।
-- `i` flag case-insensitive comparison করতে পারে: `[type="TEXT" i]`।
+### Child combinator (>)
 
-## 3.6 Pseudo-classes
+~~~css
+.menu > li {
+  list-style: none;
+}
+~~~
 
-Pseudo-class Element-এর State, User Interaction বা DOM Position অনুযায়ী match করে।
+শুধু .menu-এর সরাসরি child li নির্বাচন করে। nested list-এর আরও ভেতরের li match করবে না, যদি সেটি সরাসরি child না হয়।
 
-### User action / state
+### Next-sibling combinator (+)
 
-```css
-a:hover { color: tomato; }
-button:focus-visible { outline: 3px solid royalblue; }
-input:focus { border-color: royalblue; }
-button:disabled { opacity: .5; cursor: not-allowed; }
-input:checked { accent-color: seagreen; }
-```
+~~~css
+h2 + p {
+  margin-top: 0;
+}
+~~~
 
-### Structural
+h2-এর ঠিক পরের matching sibling paragraph নির্বাচন করে।
 
-```css
+### Subsequent-sibling combinator (~)
+
+~~~css
+h2 ~ p {
+  color: #555;
+}
+~~~
+
+একই parent-এর অধীনে h2-এর পরে থাকা matching paragraph-গুলো নির্বাচন করে।
+
+## 9. Pseudo-class কী?
+
+Pseudo-class কোনো element-এর state, interaction বা document-এর অবস্থান দেখে match করে। এর আগে single colon ব্যবহার হয়।
+
+### Mouse ও keyboard interaction
+
+~~~css
+a:hover {
+  color: tomato;
+}
+
+button:focus {
+  outline: 2px solid blue;
+}
+
+button:focus-visible {
+  outline: 3px solid royalblue;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+~~~
+
+- :hover — pointer element-এর উপর থাকলে।
+- :focus — element focus পেলে।
+- :focus-visible — browser focus indication প্রয়োজনীয় মনে করলে।
+- :active — element activate হওয়ার সময়।
+- :disabled — disabled form control।
+
+শুধু hover style দিয়ে interaction বোঝাবে না; keyboard user-এর focus state-ও পরিষ্কার রাখবে।
+
+### Form state
+
+~~~css
+input:required {
+  border-left: 3px solid orange;
+}
+
+input:valid {
+  border-color: seagreen;
+}
+
+input:invalid {
+  border-color: crimson;
+}
+
+input:checked {
+  accent-color: seagreen;
+}
+
+input:placeholder-shown {
+  background: #f8fafc;
+}
+~~~
+
+Browser-এর built-in form validation state অনুযায়ী selector-গুলো match করতে পারে। শুধু CSS validation যথেষ্ট নয়; প্রয়োজনীয় ক্ষেত্রে HTML এবং server-side validation-ও দরকার।
+
+### Structural pseudo-classes
+
+~~~css
 li:first-child { font-weight: bold; }
 li:last-child { border-bottom: 0; }
-li:nth-child(odd) { background: #f5f5f5; }
+li:nth-child(odd) { background: #f3f4f6; }
+li:nth-child(even) { background: white; }
 p:only-child { margin: 0; }
-```
+~~~
 
-গুরুত্বপূর্ণ: `:nth-child()` parent-এর child position গণনা করে; `:nth-of-type()` একই Element type-এর position গণনা করে।
+- :first-child — parent-এর প্রথম child।
+- :last-child — শেষ child।
+- :nth-child(n) — নির্দিষ্ট child position।
+- :nth-of-type(n) — একই element type-এর মধ্যে position।
+- :only-child — parent-এর একমাত্র child।
 
-### Form validation
+:nth-child() formula-তে odd, even, 3, 2n, 2n+1 ইত্যাদি ব্যবহার করা যায়।
 
-```css
-input:required { border-left: 3px solid orange; }
-input:valid { border-color: seagreen; }
-input:invalid { border-color: crimson; }
-input:placeholder-shown { background: #fafafa; }
-```
+## 10. Modern logical pseudo-classes
 
-### Modern logical pseudo-classes
+### :not()
 
-- `:not(selector)`: নির্দিষ্ট Selector বাদ দেয়।
-- `:is(A, B)`: Selector list সহজ করে; specificity argument অনুযায়ী।
-- `:where(A, B)`: `:is()`-এর মতো match, কিন্তু specificity শূন্য।
-- `:has(selector)`: relative selector match হলে parent/subject নির্বাচন করতে পারে।
+~~~css
+button:not(:disabled) {
+  cursor: pointer;
+}
+~~~
 
-```css
-.card:has(img) { padding-top: 0; }
-:is(h1, h2, h3) { line-height: 1.2; }
-:where(article, section) p { margin-block: 1rem; }
-button:not(:disabled) { cursor: pointer; }
-```
+ভেতরের selector-এর সাথে match করে না এমন element নির্বাচন করে।
 
-## 3.7 Pseudo-elements
+### :is()
 
-Pseudo-element Element-এর নির্দিষ্ট অংশ বা generated content style করে। আধুনিক syntax-এ double colon ব্যবহার করো।
+~~~css
+:is(h1, h2, h3) {
+  line-height: 1.2;
+}
+~~~
 
-```css
-p::first-letter { font-size: 2em; }
-p::first-line { font-weight: bold; }
-.card::before { content: "New"; }
-.card::after { content: ""; display: block; }
-::selection { background: gold; color: black; }
-input::placeholder { color: #777; }
-li::marker { color: tomato; }
-```
+একাধিক selector-এর common style সহজে লেখা যায়।
 
-`::before` ও `::after`-এর generated content-এর জন্য `content` লাগে। গুরুত্বপূর্ণ তথ্য শুধু generated content-এ রেখো না; Screen Reader/semantic content-এর জন্য HTML-এ রাখো।
+### :where()
 
-## 3.8 Selector Specificity
+~~~css
+:where(article, section) p {
+  margin-block: 1rem;
+}
+~~~
 
-একই Cascade Context-এ সাধারণত ID Selector > Class/Attribute/Pseudo-class > Type/Pseudo-element। `:where()` শূন্য Specificity; `:is()`, `:not()`, `:has()` argument-এর সর্বোচ্চ Specificity নেয়। Specificity ছাড়াও origin, importance, layer ও source order গুরুত্বপূর্ণ।
+:is()-এর মতো match করলেও :where()-এর specificity শূন্য। সহজে override করা যায় এমন base style লিখতে উপযোগী।
 
-## 3.9 Best Practices
+### :has()
 
-- Reusable class name ব্যবহার করো।
-- অতিরিক্ত deep nesting এড়াও।
-- Styling-এর জন্য অকারণে ID ব্যবহার কোরো না।
-- Pseudo-class-এ keyboard focus state নিশ্চিত করো।
-- Generated content-এ essential text রেখো না।
-- Complex selector DevTools-এ পরীক্ষা করো।
+~~~css
+.card:has(img) {
+  padding-top: 0;
+}
+~~~
 
-## Practice Tasks
+:has() দিয়ে কোনো element-এর মধ্যে নির্দিষ্ট related element আছে কি না দেখে subject নির্বাচন করা যায়। একে অনেক সময় parent selector বলা হয়, যদিও এর ব্যবহার শুধু parent selection-এ সীমাবদ্ধ নয়। ব্যবহার করার আগে target browser support যাচাই করো।
 
-1. Class, ID, Type ও Attribute Selector দিয়ে Profile Card style করো।
-2. Descendant এবং Child Selector-এর পার্থক্য পরীক্ষা করো।
-3. `:hover`, `:focus-visible`, `:disabled` দিয়ে accessible button বানাও।
-4. `:nth-child()` দিয়ে striped table তৈরি করো।
-5. `:has()`, `:is()`, `:where()` browser support যাচাই করে পরীক্ষা করো।
+## 11. Pseudo-element কী?
 
-## References
+Pseudo-element element-এর নির্দিষ্ট অংশ বা generated content style করে। আধুনিক CSS-এ double colon ব্যবহার করো।
 
-- [MDN — Selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors)
-- [MDN — Selectors Reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference#selectors)
+~~~css
+p::first-letter {
+  font-size: 2rem;
+}
+
+p::first-line {
+  font-weight: bold;
+}
+
+.card::before {
+  content: "Featured";
+  display: inline-block;
+}
+
+::selection {
+  background: gold;
+  color: black;
+}
+
+li::marker {
+  color: tomato;
+}
+~~~
+
+- ::before ও ::after — generated content যোগ করতে পারে; সাধারণত content declaration প্রয়োজন।
+- ::first-letter — প্রথম অক্ষর।
+- ::first-line — প্রথম line।
+- ::selection — user text select করলে selected অংশ।
+- ::marker — list marker।
+- ::placeholder — input placeholder text।
+
+গুরুত্বপূর্ণ তথ্য শুধু generated content-এ রাখবে না। এটি semantic HTML content-এর বিকল্প নয়।
+
+## 12. Specificity সম্পর্কে সতর্কতা
+
+Selector-এর specificity cascade decision-এর একটি অংশ। সাধারণভাবে ID-এর weight class-এর চেয়ে বেশি, class-এর weight type-এর চেয়ে বেশি। তবে origin, importance ও cascade layer-এর সিদ্ধান্ত আগে আসতে পারে। :where() zero specificity; :is(), :not() ও :has() তাদের argument list-এর সর্বোচ্চ specificity নেয়।
+
+নতুনদের জন্য পরামর্শ: খুব জটিল selector না লিখে ছোট reusable class ব্যবহার করো।
+
+## 13. বাস্তব উদাহরণ
+
+~~~html
+<section class="products">
+  <article class="product-card">
+    <span class="badge">New</span>
+    <h2>Keyboard</h2>
+    <p>Mechanical keyboard</p>
+    <a href="/keyboard">View product</a>
+  </article>
+  <article class="product-card">
+    <h2>Mouse</h2>
+    <p>Wireless mouse</p>
+    <a href="/mouse">View product</a>
+  </article>
+</section>
+~~~
+
+~~~css
+.products {
+  display: grid;
+  gap: 1rem;
+}
+
+.product-card {
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 0.75rem;
+}
+
+.product-card > h2 {
+  color: #1d4ed8;
+}
+
+.product-card a:hover,
+.product-card a:focus-visible {
+  text-decoration: none;
+}
+
+.product-card:has(.badge) {
+  border-color: #1d4ed8;
+}
+
+.badge::before {
+  content: "★ ";
+}
+~~~
+
+এখানে class selector, child combinator, pseudo-class, :has() এবং pseudo-element একসাথে ব্যবহার হয়েছে।
+
+## 14. সাধারণ ভুল
+- Class selector-এ dot না দেওয়া।
+- ID selector-এ # না দেওয়া।
+- > ও space-এর পার্থক্য না বোঝা।
+- Grouping-এর comma বাদ দেওয়া।
+- :nth-child() ও :nth-of-type() একই মনে করা।
+- Hover style আছে কিন্তু keyboard focus style নেই।
+- ::before-এ গুরুত্বপূর্ণ content রেখে দেওয়া।
+- অকারণে জটিল selector লেখা।
+
+## 15. Practice Tasks
+1. পাঁচটি paragraph-এর মধ্যে .important class-যুক্ত paragraph আলাদা style করো।
+2. Navigation list-এ child combinator ব্যবহার করো।
+3. a[href^="https"] দিয়ে external link আলাদা করো।
+4. :nth-child(odd) দিয়ে table-এর alternate row color করো।
+5. button-এর hover, focus-visible, active ও disabled state style করো।
+6. :is() ও :where() ব্যবহার করে specificity তুলনা করো।
+7. .card:has(img) দিয়ে image-যুক্ত card আলাদা style করো।
+
+## 16. Interactive resources
+- [CSS Diner](https://flukeout.github.io/) — selector practice game
+- [MDN — CSS Selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors)
 - [MDN — Pseudo-classes](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes)
 - [MDN — Pseudo-elements](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements)
-- [CSS Diner — Interactive selector game](https://flukeout.github.io/)
+- [MDN — Attribute selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/Attribute_selectors)
