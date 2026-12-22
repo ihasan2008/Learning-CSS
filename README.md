@@ -1,71 +1,70 @@
-# CSS — Cascading Style Sheets
+# Learning CSS — Beginner to Advanced
 
-> A complete, practice-first guide to learning CSS from fundamentals to advanced techniques.
+এই Repository-টি CSS শেখার জন্য একটি ধাপে ধাপে সাজানো বই। আগে CSS না জানলেও প্রথম অধ্যায় থেকে শুরু করতে পারবে। প্রতিটি বিষয় পড়বে, নিজে কোড লিখবে, Browser-এ চালাবে, value পরিবর্তন করবে এবং ফলাফল পর্যবেক্ষণ করবে।
 
-CSS হলো Web Development-এর Styling ও Presentation Language। এই Repository-তে CSS-এর Core Concepts, Syntax, Selectors, Properties, Values, Layout, Responsive Design এবং Advanced Features ধাপে ধাপে শেখার জন্য সাজানো হয়েছে। এটি শুধু Reference Notes নয়—প্রতিটি Topic পড়ে নিজে Code লিখে Browser-এ পরীক্ষা করার Learning Guide।
+## CSS শেখার আগে
+HTML-এর tag, element, attribute, class ও id সম্পর্কে প্রাথমিক ধারণা থাকলে সুবিধা হবে। HTML না জানলেও CSS Basics অধ্যায়ের উদাহরণ দিয়ে শুরু করা যাবে।
 
-## কীভাবে শিখবে
+## এই বই কীভাবে পড়বে
+1. Concept অংশে বিষয়টি কী এবং কেন লাগে বোঝো।
+2. Syntax দেখে লেখার নিয়ম শেখো।
+3. Example নিজে টাইপ করে Browser-এ চালাও।
+4. একটি করে value পরিবর্তন করে ফলাফল দেখো।
+5. Practice task উত্তর না দেখে করো।
+6. Mini project-এ আগের অধ্যায়ের জ্ঞান একসাথে ব্যবহার করো।
+7. আটকে গেলে MDN reference খুলে property বা selector-এর বিস্তারিত পড়ো।
 
-1. Topic-এর শুরু থেকে শেষ পর্যন্ত পড়ো; নতুন Term দেখলে Reference Link খোলো।
-2. Code Example কপি না করে নিজে টাইপ করো।
-3. Example-এর প্রতিটি Value পরিবর্তন করে Browser-এ কী ঘটে দেখো।
-4. DevTools-এর Styles, Computed, Box Model ও Layout Panel ব্যবহার করো।
-5. প্রতিটি Topic-এর Practice Tasks নিজে সম্পন্ন করো।
-6. ছোট Project বানিয়ে আগের Topic-গুলো একসাথে ব্যবহার করো।
+কোড copy-paste করলেই শেখা হয় না। নিজে টাইপ করা, ভুল করা, DevTools দিয়ে ভুল খুঁজে বের করা এবং আবার চেষ্টা করাই শেখার অংশ।
 
 ## Learning Path
 
-| # | Topic | কী শিখবে |
+| # | অধ্যায় | কী শিখবে |
 |---|---|---|
-| 01 | [CSS Basics](01-CSS-Basics/CSS-Basics.md) | CSS কী, HTML-এ যুক্ত করা, browser workflow |
-| 02 | [CSS Syntax](02-CSS-Syntax/CSS-Syntax.md) | Rules, declarations, cascade, specificity |
-| 03 | [CSS Selectors](03-CSS-Selectors/CSS-Selectors.md) | Element নির্বাচন করার সব গুরুত্বপূর্ণ উপায় |
-| 04 | [CSS Properties](04-CSS-Properties/CSS-Properties.md) | Text, box, background, border, layout properties |
-| 05 | [CSS Units](05-CSS-Units/CSS-Units.md) | px, %, rem, em, viewport ও Grid units |
-| 06 | [CSS Colors](06-CSS-Colors/CSS-Colors.md) | HEX, RGB, HSL, alpha ও color functions |
-| 07 | [CSS Values](07-CSS-Values/CSS-Values.md) | Keywords, global values, sizing ও calculations |
-| 08 | [CSS Variables](08-CSS-Variables/CSS-Variables.md) | Custom properties, themes ও reusable values |
+| 01 | [CSS Basics](01-CSS-Basics/CSS-Basics.md) | CSS কী, HTML-এর সাথে সংযোগ, browser |
+| 02 | [CSS Syntax](02-CSS-Syntax/CSS-Syntax.md) | Rule, declaration, cascade, specificity |
+| 03 | [CSS Selectors](03-CSS-Selectors/CSS-Selectors.md) | কোন element-এ style লাগবে নির্বাচন |
+| 04 | [CSS Properties](04-CSS-Properties/CSS-Properties.md) | Text, font, box, background ও layout |
+| 05 | [CSS Units](05-CSS-Units/CSS-Units.md) | px, %, em, rem ও viewport units |
+| 06 | [CSS Colors](06-CSS-Colors/CSS-Colors.md) | HEX, RGB, HSL, transparency ও contrast |
+| 07 | [CSS Values](07-CSS-Values/CSS-Values.md) | Keywords, sizing ও calculation |
+| 08 | [CSS Variables](08-CSS-Variables/CSS-Variables.md) | Custom properties ও reusable values |
 | 09 | [Responsive Design](09-CSS-Responsive-Design/CSS-Responsive-Design.md) | Mobile-first, media queries, fluid design |
 | 10 | [CSS Layout](10-CSS-Layout/CSS-Layout.md) | Normal flow, Flexbox, Grid, positioning |
-| 11 | [CSS Effects](11-CSS-Effects/CSS-Effects.md) | Shadows, gradients, transforms, animation |
-| 12 | [CSS Functions](12-CSS-Functions/CSS-Functions.md) | calc(), clamp(), color, transform ও gradient functions |
-| 13 | [CSS At-Rules](13-CSS-At-Rules/CSS-At-Rules.md) | @media, @font-face, @keyframes, @supports, @layer |
-| 14 | [Advanced CSS](14-Advanced-CSS/Advanced-CSS.md) | Cascade layers, container queries, nesting, architecture |
+| 11 | [CSS Effects](11-CSS-Effects/CSS-Effects.md) | Shadow, gradient, transform, animation |
+| 12 | [CSS Functions](12-CSS-Functions/CSS-Functions.md) | calc(), clamp(), color ও transform functions |
+| 13 | [CSS At-Rules](13-CSS-At-Rules/CSS-At-Rules.md) | @media, @font-face, @keyframes, @supports |
+| 14 | [Advanced CSS](14-Advanced-CSS/Advanced-CSS.md) | Modern CSS, architecture, performance |
 
-## Recommended Learning Resources
+## প্রয়োজনীয় Tools
+- [Visual Studio Code](https://code.visualstudio.com/) — code editor
+- Chrome, Firefox বা Edge — browser
+- DevTools — সাধারণত F12 অথবা Ctrl + Shift + I
+- [CodePen](https://codepen.io/) — browser-এ code experiment
+- [JSFiddle](https://jsfiddle.net/) — ছোট HTML/CSS demo
 
-### Official documentation
+## শেখার জন্য ভালো Resources
+### Documentation
 - [MDN — Learn CSS](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics)
 - [MDN — CSS Reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference)
-- [W3C — CSS](https://www.w3.org/Style/CSS/)
 - [web.dev — Learn CSS](https://web.dev/learn/css/)
+- [W3C — CSS](https://www.w3.org/Style/CSS/)
 - [Can I Use — Browser compatibility](https://caniuse.com/)
 
-### Practice and validation
-- [MDN — CSS exercises and challenges](https://developer.mozilla.org/en-US/curriculum/)
-- [CodePen](https://codepen.io/)
-- [JSFiddle](https://jsfiddle.net/)
-- [CSS Diner — Selector practice](https://flukeout.github.io/)
-- [Flexbox Froggy](https://flexboxfroggy.com/)
-- [Grid Garden](https://cssgridgarden.com/)
-- [W3C CSS Validator](https://jigsaw.w3.org/css-validator/)
+### Interactive Practice
+- [CSS Diner](https://flukeout.github.io/) — selectors
+- [Flexbox Froggy](https://flexboxfroggy.com/) — Flexbox
+- [Grid Garden](https://cssgridgarden.com/) — Grid
+- [W3C CSS Validator](https://jigsaw.w3.org/css-validator/) — CSS validation
 
 ## Practice Projects
+1. Profile card — selector, color, font ও box model।
+2. Registration form — input, focus, border ও spacing।
+3. Navigation bar — Flexbox ও responsive behavior।
+4. Product grid — Grid, image sizing ও card design।
+5. Blog article — typography, width ও readable line length।
+6. Portfolio website — সব core concept একসাথে।
 
-1. Personal profile card — selectors, colors, typography, box model.
-2. Responsive navigation bar — Flexbox, pseudo-classes, media queries.
-3. Product card grid — Grid, images, spacing, responsive behavior.
-4. Login form — form states, focus styles, validation feedback.
-5. Landing page — typography, layout, variables, responsive sections.
-6. Portfolio website — combine all core CSS concepts.
+## মনে রাখবে
+CSS কোনো programming language নয়; এটি একটি style sheet language। HTML structure ও meaning দেয়, CSS presentation ও layout নিয়ন্ত্রণ করে, JavaScript interaction যোগ করে। CSS-এর একক “CSS4” release নেই; বিভিন্ন CSS module আলাদাভাবে evolve করে। নতুন feature ব্যবহারের আগে browser support যাচাই করবে।
 
-## Important Notes
-
-- CSS evolves through separate modules; “CSS4” is not one single unified release.
-- Browser support varies by feature. Check compatibility before relying on newer features.
-- Prefer semantic HTML, accessible contrast, visible focus states and reduced-motion support.
-- CSS controls presentation; do not use it as a replacement for meaningful HTML structure.
-
-> Learn → Understand → Write → Inspect → Practice → Build → Improve.
-
-**Repository:** [ihasan2008/Learning-CSS](https://github.com/ihasan2008/Learning-CSS)
+**Learning loop:** Read → Understand → Type → Run → Change → Inspect → Practice → Build.
