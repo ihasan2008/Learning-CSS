@@ -1,4 +1,4 @@
-# অধ্যায় 04 — CSS Properties
+# Topic 04 — CSS Properties
 
 ## 1. Property কী?
 
@@ -15,7 +15,7 @@ CSS property বলে দেয় selected element-এর কোন বৈশি�
 
 এখানে .card selector; color, background-color, padding ও border property; ডান পাশের অংশ value।
 
-এই অধ্যায়ে property-গুলোকে কাজ অনুযায়ী ভাগ করে শেখা হবে। প্রতিটি property মুখস্থ না করে তার কাজ, accepted value এবং অন্য property-এর সাথে সম্পর্ক বোঝার চেষ্টা করবে।
+এই Topicে property-গুলোকে কাজ অনুযায়ী ভাগ করে শেখা হবে। প্রতিটি property মুখস্থ না করে তার কাজ, accepted value এবং অন্য property-এর সাথে সম্পর্ক বোঝার চেষ্টা করবে।
 
 ## 2. Text Properties
 
@@ -376,7 +376,7 @@ Property-এর পরিবর্তনকে সময় ধরে smooth কর
 ~~~
 
 ### Animation
-@keyframes দিয়ে একাধিক state-এর motion তৈরি হয়। বিস্তারিত Effects ও At-Rules অধ্যায়ে।
+@keyframes দিয়ে একাধিক state-এর motion তৈরি হয়। বিস্তারিত Effects ও At-Rules Topicে।
 
 ## 15. Filter ও Backdrop Filter
 
