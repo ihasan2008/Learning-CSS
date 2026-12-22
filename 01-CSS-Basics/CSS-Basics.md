@@ -1,4 +1,4 @@
-# অধ্যায় 01 — CSS Basics
+# Topic 01 — CSS Basics
 
 ## 1. CSS কী?
 
@@ -245,7 +245,7 @@ body {
 }
 ~~~
 
-border-box হলে declared width-এর মধ্যে padding ও border গণনা হয়। Box Model অধ্যায়ে বিস্তারিত শিখবে।
+border-box হলে declared width-এর মধ্যে padding ও border গণনা হয়। Box Model Topicে বিস্তারিত শিখবে।
 
 ## 13. ভালো CSS লেখার অভ্যাস
 
