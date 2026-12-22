@@ -1,4 +1,4 @@
-# অধ্যায় 03 — CSS Selectors
+# Topic 03 — CSS Selectors
 
 ## 1. Selector কী এবং কেন লাগে?
 
