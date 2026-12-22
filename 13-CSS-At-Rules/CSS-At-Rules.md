@@ -1,144 +1,112 @@
 # > 13. CSS At-Rules
 
-CSS At-Rule হলো `@` চিহ্ন দিয়ে শুরু হওয়া CSS Statement, যা Style Sheet-এর আচরণ বা নির্দিষ্ট Context নির্ধারণ করে।
-
-সাধারণ Syntax:
-
+## 13.1 At-Rule কী?
+CSS At-Rule হলো `@` দিয়ে শুরু হওয়া নির্দেশনা, যা stylesheet-এর behavior, conditional styling, resource loading, animation বা organization নিয়ন্ত্রণ করে।
 ```css
-@name (condition) {
-    /* CSS rules */
+@rule-name (condition) {
+  /* CSS rules */
 }
 ```
+কিছু At-Rule block ছাড়াও লেখা হয়।
 
-কিছু At-Rule Block-এর বদলে Semicolon দিয়ে শেষ হয়।
-
-## 13.1 @import
-
-অন্য CSS Style Sheet Import করে। সাধারণত অন্যান্য Rule-এর আগে ব্যবহার করতে হয় (অনুমোদিত Header Rule-এর পরে)।
-
+## 13.2 @import
+অন্য stylesheet import করে।
 ```css
 @import url("base.css");
+@import url("print.css") print;
 ```
+সাধারণত অন্যান্য style rule-এর আগে রাখতে হয় (প্রযোজ্য charset/layer ordering rules মেনে)। অনেক import chain performance ও maintenance জটিল করতে পারে।
 
-বড় Project-এ Build Tool বা HTML `<link>` ব্যবহারে Loading ও Dependency নিয়ন্ত্রণ সহজ হতে পারে।
-
-## 13.2 @media
-
-Media Feature অনুযায়ী CSS Rule প্রয়োগ করে।
-
+## 13.3 @media
 ```css
 @media (width >= 48rem) {
-    .layout { display: grid; }
+  .layout { grid-template-columns: 1fr 1fr; }
 }
 ```
+Viewport, media type ও user preference অনুযায়ী Rule প্রয়োগ করে।
 
-## 13.3 @font-face
-
-নিজস্ব Font File Register করে।
-
+## 13.4 @font-face
 ```css
 @font-face {
-    font-family: "MyFont";
-    src: url("my-font.woff2") format("woff2");
-    font-display: swap;
+  font-family: "MyFont";
+  src: url("../fonts/my-font.woff2") format("woff2");
+  font-display: swap;
 }
+body { font-family: "MyFont", sans-serif; }
 ```
+Font licensing, file size, format ও fallback বিবেচনা করো।
 
-## 13.4 @keyframes
-
-CSS Animation-এর ধাপ নির্ধারণ করে।
-
+## 13.5 @keyframes
 ```css
-@keyframes fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
+@keyframes slide-in {
+  from { transform: translateX(-1rem); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
 }
+.panel { animation: slide-in 300ms ease both; }
 ```
+Animation-এর intermediate state নির্ধারণ করে।
 
-## 13.5 @supports
-
-Browser কোনো CSS Feature সমর্থন করে কি না পরীক্ষা করে।
-
+## 13.6 @supports
 ```css
 @supports (display: grid) {
-    .layout { display: grid; }
+  .layout { display: grid; }
 }
 ```
+Feature support query করে; Progressive Enhancement-এ কাজে লাগে। Syntax support check মানেই সব Browser-এ behavior সমান—এমন নয়।
 
-## 13.6 @layer
-
-Cascade Layer তৈরি ও সাজায়। Layer-এর Order Cascade-এ গুরুত্বপূর্ণ।
-
+## 13.7 @layer
 ```css
 @layer reset, base, components, utilities;
-
-@layer base {
-    body { margin: 0; }
-}
+@layer base { body { margin: 0; } }
+@layer components { .button { padding: .75rem 1rem; } }
 ```
+Cascade Layer তৈরি ও order নির্ধারণ করে। Normal Declaration-এ পরের layer সাধারণত অগ্রাধিকার পায়; Important Declaration-এর layer priority উল্টো—সতর্কভাবে ব্যবহার করো।
 
-## 13.7 @page
-
-Paged Media বা Print-এর Page Box Style নির্ধারণ করে।
-
+## 13.8 @page
+Print Document-এর Page Box ও margin নির্ধারণে ব্যবহৃত হয়।
 ```css
 @media print {
-    @page {
-        margin: 1.5cm;
-    }
+  @page { margin: 1.5cm; }
+  nav, .no-print { display: none; }
 }
 ```
 
-## 13.8 @namespace
+## 13.9 @namespace
+XML-based document বা namespace-aware selector-এর ক্ষেত্রে namespace declare করে। সাধারণ HTML-only project-এ সচরাচর দরকার হয় না।
 
-XML Namespace-ভিত্তিক Selector ব্যবহারের জন্য Namespace ঘোষণা করে। সাধারণ HTML/CSS Project-এ কম প্রয়োজন হয়।
-
-## 13.9 @property
-
-CSS Custom Property Register করে Syntax, Inheritance এবং Initial Value নির্ধারণ করে।
-
+## 13.10 @property
 ```css
 @property --angle {
-    syntax: "<angle>";
-    inherits: false;
-    initial-value: 0deg;
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
 }
 ```
+Custom Property-এর type, inheritance ও initial value register করে।
 
-## 13.10 অন্যান্য গুরুত্বপূর্ণ At-Rules
+## 13.11 আরও গুরুত্বপূর্ণ At-Rules
+- @container: Container Query।
+- @scope: নির্দিষ্ট DOM subtree-তে Style Scope সীমিত করে।
+- @starting-style: নতুনভাবে render হওয়া Element-এর entry transition-এর initial style দেয়।
+- @charset: Stylesheet encoding ঘোষণা; নির্দিষ্ট অবস্থানে ব্যবহৃত হয়।
+- @counter-style: Custom counter/list marker style।
+- @font-feature-values: কিছু font feature-এর named values।
+- @viewport: পুরোনো/obsolete proposal; আধুনিক HTML viewport meta tag-এর বিকল্প নয়।
 
-* `@container` — Container Query
-* `@scope` — নির্দিষ্ট Scope-এর মধ্যে Selector সীমাবদ্ধ করা
-* `@starting-style` — আগে Style না থাকা Element-এর Entry Transition-এর Starting Style
-* `@counter-style` — Custom Counter Style
-* `@font-feature-values` — Font Feature Value Alias
-* `@charset` — Encoding Declaration; CSS File-এর শুরুতে নির্দিষ্ট নিয়মে ব্যবহৃত, আধুনিক Web-এ UTF-8 অগ্রাধিকার
-* `@viewport` — পুরোনো/অপ্রচলিত; HTML Viewport Meta ব্যবহার করুন
+সব At-Rule সব Browser-এ সমানভাবে supported নয়; MDN compatibility table দেখো।
 
-## At-Rule Categories
-
-| Category | Examples |
-|---|---|
-| Conditional | @media, @supports, @container |
-| Resource | @import, @font-face |
-| Animation | @keyframes |
-| Cascade | @layer |
-| Scoping | @scope |
-| Page / Print | @page |
-
-## Best Practices
-
-* At-Rule-এর সঠিক Syntax অনুসরণ করুন।
-* @import-এর অপ্রয়োজনীয় Chain এড়িয়ে চলুন।
-* Feature Query দিয়ে Fallback Strategy তৈরি করুন।
-* Cascade Layer-এর Order শুরুতেই পরিকল্পনা করুন।
-* Browser Compatibility পরীক্ষা করুন।
-
-## সারসংক্ষেপ
-
-At-Rules Style Sheet-এর নিয়ম ও Context নিয়ন্ত্রণ করে। Responsive Design-এর জন্য `@media`, Animation-এর জন্য `@keyframes`, Feature Detection-এর জন্য `@supports`, এবং Cascade Organization-এর জন্য `@layer` গুরুত্বপূর্ণ।
+## Practice Tasks
+1. Screen width অনুযায়ী layout বদলাও।
+2. Local WOFF2 Font register করো।
+3. @keyframes দিয়ে animation তৈরি করো।
+4. @supports দিয়ে fallback rule লেখো।
+5. @layer দিয়ে reset/base/components/utilities organize করো।
+6. Print stylesheet তৈরি করো।
 
 ## References
-
-* [MDN — CSS At-Rules](https://developer.mozilla.org/en-US/docs/Web/CSS/At-rule)
-* [MDN — @media](https://developer.mozilla.org/en-US/docs/Web/CSS/@media)
+- [MDN — CSS At-Rules](https://developer.mozilla.org/en-US/docs/Web/CSS/At-rule)
+- [MDN — @media](https://developer.mozilla.org/en-US/docs/Web/CSS/@media)
+- [MDN — @font-face](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face)
+- [MDN — @keyframes](https://developer.mozilla.org/en-US/docs/Web/CSS/@keyframes)
+- [MDN — @supports](https://developer.mozilla.org/en-US/docs/Web/CSS/@supports)
+- [MDN — @layer](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer)
