@@ -1,4 +1,4 @@
-# অধ্যায় 10 — CSS Layout
+# Topic 10 — CSS Layout
 
 ## 1. Layout কী?
 Layout হলো webpage-এর element কোথায় থাকবে, কত জায়গা নেবে এবং একে অপরের সাথে কীভাবে সাজানো থাকবে তার নিয়ম। Header উপরে, sidebar পাশে, main content মাঝখানে, footer নিচে—এগুলো layout decision।
