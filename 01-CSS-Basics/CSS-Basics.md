@@ -1,150 +1,191 @@
 # > 1. CSS Basics
 
-CSS (Cascading Style Sheets) হলো একটি **Style Sheet Language**, যা HTML বা XML Document-এর Presentation, Layout এবং Visual Design নিয়ন্ত্রণ করে। HTML দিয়ে Web Page-এর Structure তৈরি করা হয়, আর CSS দিয়ে সেই Structure-এর রং, আকার, অবস্থান, spacing, typography এবং responsive behavior নির্ধারণ করা হয়।
+## 1.1 CSS কী?
 
-## CSS-এর পূর্ণরূপ (Full Form)
+**CSS (Cascading Style Sheets)** হলো একটি Style Sheet Language, যা HTML বা XML Document-এর Presentation, Layout এবং Visual Appearance নির্ধারণ করে। HTML বলে Content-এর অর্থ ও Structure কী; CSS বলে সেই Content কীভাবে দেখা যাবে।
 
-**CSS = Cascading Style Sheets**
+উদাহরণ: HTML-এ একটি heading তৈরি করা হয়, CSS দিয়ে তার color, font, size, alignment ও spacing নির্ধারণ করা হয়।
 
-* **Cascading** → একাধিক Style Rule-এর মধ্যে কোন Rule কার্যকর হবে, তা নির্ধারণের নিয়ম।
-* **Style** → কোনো Element কীভাবে প্রদর্শিত হবে, তার Design বা Presentation।
-* **Sheets** → একাধিক Style Rule একসাথে সংরক্ষণের ব্যবস্থা।
+## 1.2 Full Form ও শব্দের অর্থ
 
-## CSS কেন ব্যবহার করা হয়?
+- **Cascading:** একাধিক Style Rule একই Element-এ প্রযোজ্য হলে কোন Declaration কার্যকর হবে, তা নির্ধারণের ব্যবস্থা।
+- **Style:** Element-এর visual presentation।
+- **Sheets:** এক বা একাধিক Rule-এর সংগঠিত সংগ্রহ।
 
-CSS ব্যবহার করে—
+## 1.3 CSS কেন শিখবে?
 
-* Text, Font, Color এবং Background পরিবর্তন করা যায়।
-* Element-এর Width, Height, Margin ও Padding নিয়ন্ত্রণ করা যায়।
-* Page Layout তৈরি করা যায়।
-* Flexbox ও Grid দিয়ে জটিল Layout সাজানো যায়।
-* Animation, Transition ও Visual Effects তৈরি করা যায়।
-* বিভিন্ন Screen Size-এর জন্য Responsive Design করা যায়।
-* একই CSS File দিয়ে অনেক HTML Page-এর Design নিয়ন্ত্রণ করা যায়।
+CSS দিয়ে Typography, Color, Spacing, Borders, Background, Layout, Responsive Design, Animation এবং Accessibility-related visual states নিয়ন্ত্রণ করা যায়। একটি External Stylesheet অনেক HTML Page-এ ব্যবহার করা যায়; ফলে Design consistency ও maintenance সহজ হয়।
 
-## HTML ও CSS-এর সম্পর্ক
+## 1.4 HTML, CSS ও JavaScript
 
-| Technology | প্রধান কাজ |
-|---|---|
-| HTML | Structure ও Content |
-| CSS | Presentation ও Layout |
-| JavaScript | Behavior ও Interaction |
+| Technology | দায়িত্ব | উদাহরণ |
+|---|---|---|
+| HTML | Structure ও Meaning | Heading, paragraph, form |
+| CSS | Presentation ও Layout | Color, spacing, grid |
+| JavaScript | Behavior ও Interaction | Button click, data update |
 
-একটি সহজ উদাহরণ:
+### Example
 
+HTML:
 ```html
-<h1 class="title">Learning CSS</h1>
-<p>CSS makes web pages presentable.</p>
+<h1 class="page-title">Learning CSS</h1>
+<p class="intro">I am learning web design.</p>
 ```
 
+CSS:
 ```css
-.title {
-    color: royalblue;
-    font-size: 32px;
-    text-align: center;
+.page-title {
+  color: #2457c5;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.intro {
+  color: #444;
+  line-height: 1.6;
 }
 ```
 
-HTML Element তৈরি করেছে; CSS সেই Element-এর চেহারা নির্ধারণ করেছে।
+**কী ঘটছে?** `.page-title` class-যুক্ত Element নির্বাচন করে তার Text Color, Font Size ও Alignment বদলানো হয়েছে।
 
-## CSS কীভাবে কাজ করে?
+## 1.5 Browser কীভাবে CSS প্রয়োগ করে?
 
-1. Browser HTML পড়ে DOM (Document Object Model) তৈরি করে।
-2. Browser CSS পড়ে Style Rules বিশ্লেষণ করে।
-3. Selector দিয়ে HTML Element-এর সাথে Rule Match করে।
-4. Cascade, Specificity ও Inheritance অনুযায়ী Computed Style নির্ধারণ করে।
-5. Browser Layout, Paint এবং প্রয়োজন অনুযায়ী Composite করে Screen-এ Page দেখায়।
+একটি simplified rendering process:
 
-## CSS Versions ও Standards
+1. Browser HTML parse করে DOM (Document Object Model) তৈরি করে।
+2. CSS parse করে CSSOM (CSS Object Model) তৈরি করে।
+3. DOM ও CSSOM থেকে Render Tree তৈরি হয়।
+4. Layout ধাপে Element-এর অবস্থান ও আকার হিসাব হয়।
+5. Paint ধাপে pixels আঁকা হয়; প্রয়োজন হলে compositing হয়।
 
-CSS-কে HTML-এর মতো একটিমাত্র ধারাবাহিক Version হিসেবে ভাবা ঠিক নয়। আধুনিক CSS বিভিন্ন **Module**-এ উন্নত হয়; যেমন Selectors, Flexbox, Grid, Color এবং Animations। CSS-এর কোনো একক “CSS4” Release নেই। Browser Support Module ও Feature অনুযায়ী আলাদা হতে পারে।
+এটি বোঝা জরুরি, কারণ CSS পরিবর্তনে কখন Layout, Paint বা শুধু Composite কাজ হতে পারে।
 
-## CSS File Extension
+## 1.6 CSS Standards ও Versions
 
-CSS File-এর Extension হলো **.css**।
+CSS-কে CSS1 → CSS2 → CSS3 → CSS4—এভাবে একটি একক ধারাবাহিক Version ভাবা সঠিক নয়। আধুনিক CSS আলাদা আলাদা Module-এ বিকশিত হয়—যেমন Selectors, Grid, Flexbox, Color, Animations। প্রতিটি Module-এর নিজস্ব Level থাকতে পারে। তাই নতুন Feature ব্যবহারের আগে Browser Compatibility যাচাই করবে।
+
+## 1.7 CSS File ও Extension
+
+CSS File-এর Extension হলো `.css`।
 
 উদাহরণ: `style.css`, `main.css`, `responsive.css`।
 
-## CSS লেখার পদ্ধতি
+## 1.8 HTML-এ CSS যুক্ত করার ৩টি পদ্ধতি
 
-### 1. Inline CSS
-
-HTML Element-এর `style` Attribute-এর মধ্যে CSS লেখা হয়।
+### Inline CSS
 
 ```html
-<p style="color: red;">Hello CSS</p>
+<p style="color: crimson;">Hello CSS</p>
 ```
 
-ছোট পরীক্ষায় ব্যবহার করা যায়; বড় Project-এ এড়ানো ভালো।
+একটি Element-এর `style` Attribute-এ লেখা হয়। দ্রুত পরীক্ষা বা খুব নির্দিষ্ট ক্ষেত্রে ব্যবহার করা যায়; বড় Project-এ maintain করা কঠিন।
 
-### 2. Internal CSS
-
-HTML-এর `<head>` অংশে `<style>` Element-এর মধ্যে লেখা হয়।
+### Internal CSS
 
 ```html
 <head>
-    <style>
-        p {
-            color: green;
-        }
-    </style>
+  <style>
+    p {
+      color: seagreen;
+    }
+  </style>
 </head>
 ```
 
-একটি নির্দিষ্ট HTML Document-এর জন্য উপযোগী।
+একটি HTML Document-এর `<head>`-এর `<style>` Element-এ লেখা হয়।
 
-### 3. External CSS
+### External CSS — Recommended
 
-আলাদা `.css` File তৈরি করে HTML-এর সাথে যুক্ত করা হয়।
-
+HTML:
 ```html
-<link rel="stylesheet" href="style.css">
+<head>
+  <link rel="stylesheet" href="css/style.css">
+</head>
 ```
 
-এটি সাধারণত সবচেয়ে ভালো পদ্ধতি, কারণ Style পুনরায় ব্যবহার করা যায় এবং HTML পরিষ্কার থাকে।
+css/style.css:
+```css
+body {
+  font-family: system-ui, sans-serif;
+}
+```
 
-## CSS Editor ও Browser Tools
+External CSS reusable, maintainable এবং HTML থেকে presentation আলাদা রাখে। `href`-এর path সঠিক হওয়া জরুরি।
 
-* **Editor:** Visual Studio Code, WebStorm, Notepad++।
-* **Browser:** Chrome, Firefox, Edge।
-* **Developer Tools:** Inspect Element, Styles, Computed, Layout, Responsive View।
+## 1.9 CSS Comments
 
-Developer Tools খুলতে সাধারণত F12 অথবা Ctrl + Shift + I ব্যবহার করা যায়।
+```css
+/* This is a CSS comment.
+   Browser does not display it. */
+.card {
+  padding: 1rem;
+}
+```
 
-## CSS-এর গুরুত্বপূর্ণ ভিত্তি
+CSS-এ comment শুরু হয় `/*` দিয়ে এবং শেষ হয় `*/` দিয়ে। CSS-এ JavaScript-এর `//` comment syntax ব্যবহার করবে না।
 
-* CSS Rule ও Declaration
-* Selector ও Specificity
-* Cascade ও Inheritance
-* Box Model
-* Display ও Positioning
-* Flexbox ও Grid
-* Responsive Design
+## 1.10 Editors ও Developer Tools
 
-## Best Practices
+- Code Editor: [Visual Studio Code](https://code.visualstudio.com/), WebStorm।
+- Browser: Chrome, Firefox, Edge।
+- DevTools: Element inspect, live style editing, Computed styles, Box Model, Grid/Flex overlays, responsive viewport।
 
-1. সম্ভব হলে External CSS ব্যবহার করুন।
-2. Class Selector-কে সাধারণ Styling-এর জন্য অগ্রাধিকার দিন।
-3. অর্থবহ ও ধারাবাহিক নাম ব্যবহার করুন।
-4. CSS Property-গুলো readable ভাবে সাজান।
-5. অপ্রয়োজনীয় `!important` এড়িয়ে চলুন।
-6. বিভিন্ন Screen Size-এ পরীক্ষা করুন।
-7. Accessibility ও Reduced Motion বিবেচনা করুন।
+সাধারণত F12 বা Ctrl + Shift + I দিয়ে DevTools খোলা যায়। কোনো style কাজ না করলে DevTools-এ Rule crossed out কি না, file load হয়েছে কি না এবং computed value কী—তা দেখো।
 
-## Common Mistakes
+## 1.11 CSS Reset ও Browser Default Style
 
-* CSS File-এর ভুল Path দেওয়া।
-* Selector-এর বানান ভুল করা।
-* Declaration-এর শেষে Semicolon বাদ দেওয়া।
-* একই Property বারবার অপ্রয়োজনীয়ভাবে লেখা।
-* Specificity না বুঝে Rule Override করার চেষ্টা করা।
+Browser অনেক HTML Element-এ default style দেয়। CSS Reset বা Normalize stylesheet দিয়ে default difference কমানো যায়। শুরুতে ছোট reset:
+
+```css
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+```
+
+Reset মানে সব style নির্বিচারে মুছে ফেলা নয়; প্রয়োজন অনুযায়ী baseline নির্ধারণ করা।
+
+## 1.12 Best Practices
+
+1. সাধারণ Project-এ External CSS ব্যবহার করো।
+2. Styling-এর জন্য সাধারণত reusable class ব্যবহার করো।
+3. HTML-এ semantic Element ব্যবহার করো।
+4. Meaningful class name রাখো, যেমন `.product-card`।
+5. অপ্রয়োজনীয় `!important` এড়াও।
+6. Responsive width-এর জন্য fixed width-এর বদলে flexible sizing বিবেচনা করো।
+7. Keyboard focus ও color contrast পরীক্ষা করো।
+8. DevTools দিয়ে computed styles পরীক্ষা করো।
+
+## 1.13 Common Mistakes
+
+- CSS file path ভুল।
+- `<link>` Element ভুল জায়গায় বা ভুলভাবে লেখা।
+- Selector-এর নাম HTML class-এর সাথে মেলে না।
+- CSS-এ `//` comment ব্যবহার।
+- Parent/child সম্পর্ক না বুঝে selector লেখা।
+- একই property বারবার override করে জটিলতা তৈরি করা।
+
+## 1.14 Practice Tasks
+
+1. একটি HTML Page বানিয়ে External CSS যুক্ত করো।
+2. Heading, Paragraph ও Button-এর আলাদা class তৈরি করো।
+3. Inline, Internal ও External CSS তিনভাবেই একই Element style করে পার্থক্য দেখো।
+4. DevTools দিয়ে একটি Element-এর Computed Style ও Box Model দেখো।
+5. CSS বন্ধ করে Page দেখো; HTML Structure ও CSS Presentation-এর পার্থক্য লিখে রাখো।
 
 ## সারসংক্ষেপ
 
-CSS হলো Web Page-এর Presentation নিয়ন্ত্রণের ভাষা। HTML-এর Structure-কে CSS রং, Typography, Spacing, Layout, Responsive Behavior ও Effects দিয়ে সাজায়। CSS শেখার জন্য Syntax, Selectors, Properties, Box Model, Layout এবং Responsive Design ভালোভাবে অনুশীলন করা জরুরি।
+CSS হলো Web Page-এর Presentation Language। HTML Structure দেয়, CSS Style ও Layout দেয়, JavaScript Interaction যোগ করে। CSS শেখার শুরুতে External Stylesheet, Rule Syntax, Browser workflow এবং DevTools ভালোভাবে আয়ত্ত করা জরুরি।
 
-## References
+## References & Further Reading
 
-* [MDN — What is CSS?](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/What_is_CSS)
-* [MDN — CSS Reference](https://developer.mozilla.org/en-US/docs/Web/CSS)
-* [W3C CSS](https://www.w3.org/Style/CSS/)
+- [MDN — What is CSS?](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/What_is_CSS)
+- [MDN — Getting started with CSS](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started)
+- [MDN — CSS Reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference)
+- [W3C — CSS](https://www.w3.org/Style/CSS/)
+- [web.dev — Learn CSS](https://web.dev/learn/css/)
