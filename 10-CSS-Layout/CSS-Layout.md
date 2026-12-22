@@ -1,140 +1,118 @@
 # > 10. CSS Layout
 
-CSS Layout হলো Web Page-এর Element-গুলো কীভাবে সাজানো, অবস্থান করা এবং উপলব্ধ জায়গা ভাগ করে নেওয়া হবে তার ব্যবস্থা।
+## 10.1 Layout কী?
+CSS Layout নির্ধারণ করে Element কীভাবে Page-এ অবস্থান নেবে, কত জায়গা নেবে এবং অন্য Element-এর সাথে কীভাবে সম্পর্ক রাখবে। Layout শেখার আগে Box Model, Display ও Normal Flow বুঝতে হবে।
 
-## 10.1 Normal Flow
+## 10.2 Normal Flow
+Normal Flow হলো Browser-এর default layout behavior। Block Element সাধারণত নতুন লাইনে শুরু হয়; Inline Element text flow-এর মধ্যে থাকে। CSS Display ও Positioning দিয়ে behavior বদলানো যায়।
 
-Normal Flow হলো Browser-এর Default Layout Behavior। Block Element সাধারণত নতুন লাইনে শুরু হয়; Inline Element Text Line-এর মধ্যে থাকে। Element-এর Content, Margin, Padding ও Size Flow-কে প্রভাবিত করে।
+## 10.3 Display
+```css
+.block { display: block; }
+.inline { display: inline; }
+.inline-box { display: inline-block; }
+.flex { display: flex; }
+.grid { display: grid; }
+.hidden { display: none; }
+```
+display Element-এর outer ও inner display behavior নির্ধারণ করে।
 
-## 10.2 Display
-
-`display` Element-এর Layout Participation নির্ধারণ করে।
-
-* `block`
-* `inline`
-* `inline-block`
-* `none`
-* `flex`, `inline-flex`
-* `grid`, `inline-grid`
-* `flow-root`
-
-`display: none` Element-কে Layout থেকে সরিয়ে দেয়; `visibility: hidden` সাধারণত Layout Space রেখে Element লুকায়।
-
-## 10.3 Position
-
+## 10.4 Position
 | Value | কাজ |
 |---|---|
-| static | Default Normal Flow |
-| relative | নিজের স্বাভাবিক অবস্থানের তুলনায় Offset; Original Space থাকে |
-| absolute | Containing Block অনুযায়ী Position; Normal Flow থেকে সরানো |
-| fixed | সাধারণত Viewport-এর তুলনায় স্থির |
-| sticky | Scroll Context-এ নির্দিষ্ট Threshold-এ Sticky |
+| static | Default normal flow |
+| relative | নিজের normal position থেকে offset; containing block তৈরি করতে পারে |
+| absolute | Normal flow থেকে বের হয়; positioned containing block অনুযায়ী |
+| fixed | সাধারণত viewport-এর সাথে fixed |
+| sticky | Scroll container-এর মধ্যে threshold-এ sticky |
 
 ```css
-.parent {
-    position: relative;
+.card { position: relative; }
+.card__label {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
 }
-.badge {
-    position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
-}
+.site-header { position: sticky; top: 0; z-index: 10; }
 ```
 
-## 10.4 Float ও Clear
+## 10.5 z-index ও Stacking Context
+z-index overlapping Element-এর stacking order নিয়ন্ত্রণ করে, কিন্তু বড় সংখ্যা দিলেই সবসময় সামনে আসে না। Transform, opacity, filter, isolation, positioned Element ও অন্যান্য Property নতুন Stacking Context তৈরি করতে পারে। Nested stacking context-এর ভেতরের Element বাইরের context-এর Element-কে সহজে অতিক্রম করতে পারে না।
 
-Float Element-কে এক পাশে সরিয়ে Text-কে তার চারপাশে Flow করতে দেয়। `clear` Float-এর পাশে Flow আটকায়। আধুনিক Main Layout-এর জন্য Flexbox বা Grid বেশি উপযুক্ত।
+## 10.6 Float ও Clear
+Float মূলত Text-এর পাশে Image/Content wrap করার জন্য।
+```css
+.article-image {
+  float: inline-start;
+  margin-inline-end: 1rem;
+}
+```
+Page-এর প্রধান columns/navigation layout বানাতে Float-এর বদলে Flexbox/Grid ব্যবহার করো।
 
-## 10.5 Flexbox
-
-Flexbox হলো One-dimensional Layout System; একবারে Row অথবা Column Axis বরাবর Item সাজায়।
-
+## 10.7 Flexbox — One-dimensional Layout
+Flexbox একসাথে একটি প্রধান axis বরাবর Item সাজায়—row বা column।
 ```css
 .nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 ```
+Container Properties: flex-direction, flex-wrap, flex-flow, justify-content, align-items, align-content, gap।
+Item Properties: flex-grow, flex-shrink, flex-basis, flex, align-self, order।
+Main Axis ও Cross Axis flex-direction অনুযায়ী বদলে যায়।
+Practice: [Flexbox Froggy](https://flexboxfroggy.com/)
 
-গুরুত্বপূর্ণ Container Property: `flex-direction`, `flex-wrap`, `justify-content`, `align-items`, `align-content`, `gap`।
-
-Item Property: `flex`, `flex-grow`, `flex-shrink`, `flex-basis`, `align-self`, `order`।
-
-## 10.6 CSS Grid
-
-Grid হলো Two-dimensional Layout System; Row ও Column উভয় দিক নিয়ন্ত্রণ করে।
-
+## 10.8 CSS Grid — Two-dimensional Layout
+Grid Row ও Column—দুই dimension-এ Layout তৈরি করে।
 ```css
-.dashboard {
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+```
+গুরুত্বপূর্ণ Properties: grid-template-columns/rows/areas, grid-auto-flow, grid-auto-columns/rows, grid-column/row/area, justify-items, align-items, place-items, gap।
+Practice: [Grid Garden](https://cssgridgarden.com/)
+
+## 10.9 Multi-column Layout
+Text-কে newspaper-এর মতো একাধিক column-এ ভাগ করা যায়।
+```css
+.article { columns: 2 18rem; column-gap: 2rem; }
+```
+Properties: column-count, column-width, columns, column-gap, column-rule, column-span।
+
+## 10.10 Container Queries
+Viewport নয়, কোনো Component-এর Container Size অনুযায়ী style বদলাতে পারে।
+```css
+.card-list { container-type: inline-size; }
+@container (width >= 35rem) {
+  .card {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-}
-
-.wide {
-    grid-column: span 2;
+    grid-template-columns: 10rem 1fr;
+  }
 }
 ```
+Reusable Component-এর জন্য Container Query উপযোগী।
 
-গুরুত্বপূর্ণ Feature: Grid Lines, Tracks, Cells, Areas, `fr`, `minmax()`, `repeat()`, `auto-fit`, `auto-fill`।
+## 10.11 Logical Properties
+Writing direction-aware layout-এর জন্য margin-inline, padding-block, inset-inline ব্যবহার করো। এতে শুধু left/right নির্ভর code কমে।
 
-## 10.7 Multi-column Layout
+## 10.12 Layout Debugging
+DevTools-এ Flexbox/Grid overlay চালু করো। Box Model, computed dimensions, containing block, overflow ও stacking context পরীক্ষা করো।
 
-Text Content-কে একাধিক Column-এ ভাগ করতে পারে।
-
-```css
-.article {
-    columns: 2 18rem;
-    column-gap: 2rem;
-}
-```
-
-প্রাসঙ্গিক Property: `column-count`, `column-width`, `column-gap`, `column-rule`, `column-span`।
-
-## 10.8 Container Queries
-
-Container Query Parent Container-এর Size বা State অনুযায়ী Child Component-এর Style বদলায়।
-
-```css
-.card-wrapper {
-    container-type: inline-size;
-}
-
-@container (width > 30rem) {
-    .card {
-        display: grid;
-        grid-template-columns: 1fr 2fr;
-    }
-}
-```
-
-এটি Reusable Component-এর জন্য উপকারী, কারণ Viewport নয়, Component-এর নিজস্ব Container বিবেচনা করা হয়।
-
-## 10.9 Alignment ও Logical Properties
-
-* `justify-content`, `align-items`, `place-items`
-* `margin-inline`, `padding-block`
-* `inset-inline-start`, `border-block`
-
-Logical Properties Writing Direction অনুযায়ী কাজ করে; শুধু left/right ধারণার উপর নির্ভর করে না।
-
-## Best Practices
-
-* Page-Level Layout-এ Grid, Component-Level Alignment-এ Flexbox বিবেচনা করুন।
-* Layout-এর জন্য Float ব্যবহার করবেন না।
-* অপ্রয়োজনীয় Absolute Positioning এড়িয়ে চলুন।
-* Overflow ও Small Screen পরীক্ষা করুন।
-* Component পুনরায় ব্যবহারের জন্য Container Query বিবেচনা করুন।
-
-## সারসংক্ষেপ
-
-CSS Layout-এর ভিত্তি Normal Flow, Display, Position এবং Float। আধুনিক Responsive Layout তৈরিতে Flexbox ও Grid গুরুত্বপূর্ণ; Multi-column ও Container Queries বিশেষ ধরনের Layout সমস্যার সমাধান করে।
+## Practice Tasks
+1. Flexbox দিয়ে Navigation Bar।
+2. Grid দিয়ে Product Gallery।
+3. Position দিয়ে Card Badge।
+4. Multi-column Article।
+5. Container Query-সহ reusable Card Component।
 
 ## References
-
-* [MDN — CSS Layout](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout)
-* [MDN — Flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout)
-* [MDN — Grid](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout)
+- [MDN — CSS Layout](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout)
+- [MDN — Flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout)
+- [MDN — Grid](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout)
+- [MDN — Position](https://developer.mozilla.org/en-US/docs/Web/CSS/position)
+- [MDN — Container Queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_size_and_style_queries)
