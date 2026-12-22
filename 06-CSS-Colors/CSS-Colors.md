@@ -1,4 +1,4 @@
-# অধ্যায় 06 — CSS Colors
+# Topic 06 — CSS Colors
 
 ## 1. CSS Color কী?
 
@@ -194,7 +194,7 @@ WCAG-এর সাধারণ AA contrast লক্ষ্য normal text-এর
 }
 ~~~
 
-পরের Variables অধ্যায়ে এগুলো আরও ভালোভাবে শিখবে।
+পরের Variables Topicে এগুলো আরও ভালোভাবে শিখবে।
 
 ## 11. Common Mistakes
 - RGB channel-এর order ভুল করা।
