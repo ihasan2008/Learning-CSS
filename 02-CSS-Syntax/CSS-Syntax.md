@@ -1,156 +1,279 @@
-# > 2. CSS Syntax
+# অধ্যায় 02 — CSS Syntax
 
-## 2.1 CSS Rule-এর গঠন
+## 1. CSS Syntax কী?
 
-CSS-এর একটি সাধারণ Style Rule-এর দুটি প্রধান অংশ: **Selector** এবং **Declaration Block**।
+Syntax মানে কোনো language লেখার নিয়ম। CSS-এ browser-কে তিনটি বিষয় জানাতে হয়:
+1. কোন HTML element-কে লক্ষ্য করা হচ্ছে?
+2. তার কোন বৈশিষ্ট্য পরিবর্তন হবে?
+3. সেই বৈশিষ্ট্যের নতুন মান কী?
 
-```css
-selector {
-  property: value;
+একটি সাধারণ CSS rule:
+
+~~~css
+p {
+  color: blue;
+  font-size: 18px;
 }
-```
+~~~
 
-- Selector: কোন Element-এ Style প্রয়োগ হবে।
-- Declaration Block: `{ }`-এর ভেতরে এক বা একাধিক Declaration।
-- Property: কোন বৈশিষ্ট্য পরিবর্তন হবে।
-- Value: সেই বৈশিষ্ট্যের মান।
-- Colon `:`: Property ও Value আলাদা করে।
-- Semicolon `;`: Declaration শেষ করে।
+এখানে p হলো Selector, color ও font-size হলো Property, blue ও 18px হলো Value। Curly braces-এর ভেতর Declaration Block থাকে।
 
-## 2.2 Declaration ও Declaration Block
+## 2. Rule, Declaration ও Declaration Block
 
-```css
+**Rule:** Selector এবং Declaration Block মিলে CSS Rule।
+
+**Declaration:** একটি property এবং তার value-এর জোড়া।
+
+**Declaration Block:** { এবং }-এর ভেতরের declaration-গুলোর অংশ।
+
+~~~css
 h1 {
-  color: navy;
+  color: darkblue;
   font-size: 2rem;
   text-align: center;
 }
-```
+~~~
 
-এখানে তিনটি Declaration আছে। প্রতিটি Declaration-এর format হলো `property: value;`। শেষ Declaration-এর Semicolon রাখা ভালো—পরে নতুন Declaration যোগ করা সহজ হয়।
+এখানে একটি rule, একটি selector এবং তিনটি declaration আছে। Declaration-এর format হলো property: value;। Property ও value-এর মাঝে colon লাগে; declaration শেষ করতে semicolon ব্যবহার করো।
 
-## 2.3 Selector List / Grouping
+শেষ declaration-এর semicolon অনেক ক্ষেত্রে বাদ গেলেও সেটি রাখার অভ্যাস করো—নতুন declaration যোগ করা সহজ হয়।
 
-```css
+## 3. একাধিক Selector একসাথে লেখা
+
+একই style একাধিক selector-এ দিতে comma ব্যবহার হয়:
+
+~~~css
 h1,
 h2,
 h3 {
-  font-family: system-ui, sans-serif;
+  font-family: Arial, sans-serif;
+  color: #222;
 }
-```
+~~~
 
-Comma দিয়ে একাধিক Selector একই Rule-এ লেখা যায়। Comma বাদ দিলে সেটি ভিন্ন descendant selector হয়ে যেতে পারে।
+এখানে h1, h2 ও h3 প্রত্যেকে একই style পাবে। Comma বাদ দিয়ে h1 h2 লিখলে অর্থ বদলে যায়: তখন h1-এর ভেতরের h2 descendant নির্বাচন হয়।
 
-## 2.4 CSS Comments
+## 4. CSS Comments
 
-```css
-/* Section: Navigation */
-.navbar {
-  display: flex;
+~~~css
+/* Header section */
+.site-header {
+  padding: 1rem;
 }
-```
 
-Comment Browser-এ Style হিসেবে প্রয়োগ হয় না। বড় stylesheet-এ Section বোঝাতে comment কাজে লাগে।
+/* Main content section */
+.main-content {
+  max-width: 70rem;
+}
+~~~
 
-## 2.5 Whitespace ও Formatting
+Comment browser-এ style হিসেবে প্রয়োগ হয় না। বড় stylesheet-এ section বোঝাতে ব্যবহার করো। CSS-এ // comment syntax নেই।
 
-CSS-এ indentation ও line break সাধারণত readability-এর জন্য; বেশিরভাগ ক্ষেত্রে এগুলো Rule-এর অর্থ বদলায় না। তবে string, URL এবং কিছু value-এর ভেতরের whitespace অর্থপূর্ণ হতে পারে।
+## 5. Whitespace ও Indentation
 
-Readable format:
-```css
+Line break ও indentation সাধারণত code পড়া সহজ করে। নিচের দুইটি সাধারণত একই ফল দেয়:
+
+~~~css
+.card { color: black; background: white; }
+~~~
+
+~~~css
 .card {
-  background-color: white;
-  border: 1px solid #ddd;
-  border-radius: 0.75rem;
-}
-```
-
-## 2.6 Shorthand ও Longhand
-
-একটি Shorthand Property একাধিক related Property একসাথে সেট করে।
-
-```css
-.card {
-  margin: 1rem 2rem;
-  border: 1px solid #ccc;
+  color: black;
   background: white;
 }
-```
+~~~
 
-সমতুল্য Longhand উদাহরণ:
-```css
+দ্বিতীয়টি পড়া ও debug করা সহজ। তবে string বা কিছু value-এর ভেতরের whitespace অর্থপূর্ণ হতে পারে।
+
+## 6. Shorthand ও Longhand
+
+Shorthand property একাধিক সম্পর্কিত property একসাথে নির্ধারণ করে।
+
+~~~css
 .card {
-  margin-top: 1rem;
-  margin-right: 2rem;
-  margin-bottom: 1rem;
-  margin-left: 2rem;
-  border-width: 1px;
-  border-style: solid;
-  border-color: #ccc;
-  background-color: white;
+  margin: 10px 20px;
+  border: 1px solid #ccc;
 }
-```
+~~~
 
-সতর্কতা: Shorthand অনেক সময় সংশ্লিষ্ট Longhand-এর কিছু মান reset করে দিতে পারে। তাই আগে-পরে Declaration-এর order বুঝে ব্যবহার করো।
+margin: 10px 20px মানে:
+- top = 10px
+- right = 20px
+- bottom = 10px
+- left = 20px
 
-## 2.7 CSS Cascade
+Longhand:
 
-একই Element-এর একই Property-তে একাধিক Declaration প্রযোজ্য হলে Browser Cascade Algorithm ব্যবহার করে। সহজভাবে মনে রাখো: Origin/Importance, Cascade Layer, Specificity এবং Source Order—সব বিবেচিত হয়; শুধু “শেষে লেখা Rule সবসময় জেতে” সত্য নয়।
+~~~css
+.card {
+  margin-top: 10px;
+  margin-right: 20px;
+  margin-bottom: 10px;
+  margin-left: 20px;
+}
+~~~
 
-```css
+Shorthand code ছোট করে, কিন্তু কোনো shorthand সংশ্লিষ্ট longhand property-এর কিছু মান reset করতে পারে। তাই shorthand ব্যবহারের আগে সেটি কী কী sub-property নিয়ন্ত্রণ করে বোঝো।
+
+## 7. Cascade — কোন CSS কার্যকর হবে?
+
+একই element-এর একই property একাধিক rule সেট করতে পারে। Browser Cascade অনুসারে final value বেছে নেয়।
+
+~~~css
+p {
+  color: gray;
+}
+
+.note {
+  color: blue;
+}
+
+p.note {
+  color: green;
+}
+~~~
+
+HTML:
+
+~~~html
+<p class="note">Read this note.</p>
+~~~
+
+তিনটি rule-ই paragraph-এ match করে। কিন্তু p.note selector-এর specificity বেশি, তাই green কার্যকর হবে—যদিও সেটি .note-এর পরে লেখা।
+
+Cascade-এ বিবেচিত হয়:
+1. Declaration-এর origin—browser, user বা author।
+2. Normal declaration নাকি !important।
+3. Cascade layer-এর অবস্থান।
+4. Selector specificity।
+5. একই পর্যায়ে source order।
+
+তাই “শেষে লেখা rule সবসময় জেতে” সত্য নয়।
+
+## 8. Specificity সহজভাবে
+
+Specificity হলো selector-এর অগ্রাধিকার হিসাবের একটি অংশ। সাধারণভাবে:
+- ID selector: #main
+- Class, attribute ও pseudo-class: .card, [disabled], :hover
+- Type ও pseudo-element: p, ::before
+
+~~~css
 p { color: gray; }
-.note { color: blue; }
-p.note { color: green; }
-```
+.message { color: blue; }
+p.message { color: green; }
+~~~
 
-একটি `<p class="note">`-এর ক্ষেত্রে `p.note` বেশি Specific হওয়ায় সবশেষে না থাকলেও সেটি জিতবে।
+p.message-এর specificity .message-এর চেয়ে বেশি। তবে cascade layer, origin ও importance-এর নিয়ম specificity-এর আগেও সিদ্ধান্ত নিতে পারে।
 
-## 2.8 Specificity-এর ধারণা
+Modern selector:
+- :where(...) match করলেও specificity শূন্য।
+- :is(...), :not(...), :has(...) argument list-এর সর্বোচ্চ specificity গ্রহণ করে।
 
-সাধারণ তুলনায়:
-- Inline style-এর Specificity সাধারণ stylesheet selector-এর চেয়ে বেশি।
-- ID Selector
-- Class, Attribute ও Pseudo-class
-- Type ও Pseudo-element
+Specificity বাড়িয়ে conflict ঢেকে না রেখে selector সহজ রাখো।
 
-Specificity-কে সংখ্যার মতো যোগ করে ভুল তুলনা করবে না; Cascade layer এবং `!important`-এর নিয়মও আছে। `:where()`-এর Specificity শূন্য; `:is()`, `:not()`, `:has()` তাদের argument selector list-এর সর্বোচ্চ Specificity গ্রহণ করে।
+## 9. Inheritance — Parent থেকে Child-এ Style
 
-## 2.9 Inheritance
+কিছু property parent element থেকে child-এ inherit হয়। যেমন color ও font-family সাধারণত inherit হয়।
 
-কিছু Property Parent থেকে Child-এ inherit হয়—যেমন `color` ও `font-family`; অন্যগুলো সাধারণত inherit হয় না—যেমন `margin`, `padding`, `border`।
-
-```css
+~~~css
 body {
   color: #222;
   font-family: Arial, sans-serif;
 }
-```
+~~~
 
-Child Element-গুলো সাধারণত এই Text Color ও Font পাবে, যদি অন্য Rule override না করে।
+body-এর ভেতরের paragraph সাধারণত এই color ও font পাবে। কিন্তু margin, padding ও border সাধারণত inherit হয় না। Inheritance property-র নিয়মের উপর নির্ভর করে।
 
-## 2.10 CSS Rule Invalid হলে
+## 10. CSS-wide Keywords
 
-ভুল Property বা Value থাকলে Browser সাধারণত সেই Declaration বাদ দেয়; পুরো stylesheet সবসময় বাতিল হয় না। তবে malformed block বা parsing error পরবর্তী অংশের parsing-এ প্রভাব ফেলতে পারে। DevTools-এর Console/Styles Panel দেখো।
+| Keyword | অর্থ |
+|---|---|
+| initial | property-এর specification-defined initial value |
+| inherit | parent-এর computed value নেয় |
+| unset | inherited property হলে inherit, না হলে initial |
+| revert | বর্তমান origin-এর styling আগের cascade origin অনুযায়ী ফিরিয়ে দেয় |
+| revert-layer | বর্তমান cascade layer-এর প্রভাব আগের layer/origin অনুযায়ী ফিরিয়ে দেয় |
 
-## 2.11 Best Practices
+এগুলো CSS-wide keyword। auto, calc() ও clamp() সাধারণ value বা function; CSS-wide keyword নয়।
 
-- Property-গুলো এক Declaration-এ এক লাইন করে লেখো।
-- Consistent indentation রাখো।
-- একই Selector অকারণে বারবার লিখো না।
-- Specificity কম ও predictable রাখো।
-- `!important` দিয়ে conflict ঢেকে না রেখে মূল কারণ ঠিক করো।
-- Shorthand ব্যবহারের আগে কোন Longhand reset হচ্ছে বুঝে নাও।
+## 11. Invalid Declaration হলে কী হয়?
 
-## Practice Tasks
+~~~css
+p {
+  color: bluish-red;
+  font-size: 20px;
+}
+~~~
 
-1. একটি Heading-এ ৪টি Declaration লেখো।
-2. তিনটি Selector Group করে একই Font দাও।
-3. একই Element-এ conflicting Color Rule লিখে Cascade পরীক্ষা করো।
-4. Parent-এ `color` এবং `margin` দিয়ে Inheritance পার্থক্য দেখো।
-5. একটি shorthand declaration-কে longhand-এ রূপান্তর করো।
+bluish-red valid color নয়, তাই browser সাধারণত color declaration বাদ দেয়। কিন্তু valid font-size declaration কার্যকর থাকতে পারে।
+
+ভুলের সাধারণ কারণ:
+- Property name ভুল।
+- Value supported নয়।
+- Unit প্রয়োজন কিন্তু দেওয়া হয়নি।
+- Colon বা semicolon ভুল।
+- Bracket বন্ধ করা হয়নি।
+
+DevTools-এর Styles panel-এ invalid বা overridden declaration খুঁজে বের করো।
+
+## 12. বাস্তব উদাহরণ: Article Style
+
+~~~css
+.article {
+  width: min(100% - 2rem, 65rem);
+  margin-inline: auto;
+  color: #252525;
+  font-family: system-ui, sans-serif;
+}
+
+.article h1,
+.article h2 {
+  line-height: 1.2;
+}
+
+.article p {
+  line-height: 1.7;
+  margin-block: 1rem;
+}
+
+.article a:hover {
+  text-decoration: none;
+}
+~~~
+
+- .article article container নির্বাচন করে।
+- margin-inline: auto দুই পাশে automatic margin দেয়।
+- .article h1 এবং .article h2 article-এর ভেতরের heading নির্বাচন করে।
+- .article a:hover article-এর link hover করলে style দেয়।
+
+## 13. নতুনদের সাধারণ ভুল
+
+1. color = red লেখা—CSS-এ colon লাগে।
+2. Curly brace বন্ধ না করা।
+3. Selector group করতে comma না দেওয়া।
+4. Property name ভুল লেখা।
+5. font-size: 20 লেখা—সাধারণত 20px বা অন্য valid size দরকার।
+6. শেষ rule সবসময় জেতে মনে করা।
+7. !important দিয়ে সব conflict সমাধান করতে চাওয়া।
+
+## 14. Practice Tasks
+
+1. .box selector-এ পাঁচটি declaration লেখো।
+2. h1, h2 ও h3-কে একই font দাও।
+3. একই paragraph-এ তিনটি conflicting color rule লিখে কোনটি কার্যকর দেখো।
+4. Parent-এ color ও margin দিয়ে child-এ কী inherit হয় পরীক্ষা করো।
+5. margin shorthand-কে চারটি longhand property-তে লেখো।
+6. initial, inherit ও unset ব্যবহার করে ফলাফল তুলনা করো।
+
+## 15. নিজেকে প্রশ্ন করো
+- Selector এবং property-এর পার্থক্য কী?
+- Declaration-এর গঠন কী?
+- Cascade ও specificity কি একই জিনিস?
+- Inheritance কী?
+- !important অকারণে ব্যবহার করা উচিত নয় কেন?
 
 ## References
-
 - [MDN — CSS Syntax](https://developer.mozilla.org/en-US/docs/Web/CSS/Syntax)
 - [MDN — Cascade](https://developer.mozilla.org/en-US/docs/Web/CSS/Cascade)
 - [MDN — Specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)
