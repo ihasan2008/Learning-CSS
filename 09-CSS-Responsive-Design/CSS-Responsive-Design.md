@@ -1,134 +1,107 @@
 # > 9. Responsive Design
 
-Responsive Web Design হলো এমন একটি Design Approach, যেখানে Website বিভিন্ন Screen Size, Device এবং Viewport অনুযায়ী Layout ও Content-কে মানিয়ে নেয়।
+## 9.1 Responsive Design কী?
+Responsive Web Design (RWD) এমন Design Approach যেখানে Page বিভিন্ন Screen Size, Orientation, Resolution ও Input Context-এ ব্যবহারযোগ্য থাকে। শুধু Mobile-এ ছোট করে দেওয়া Responsive Design নয়; Content পড়া, Navigation ও Interaction সহজ হওয়াও জরুরি।
 
-## 9.1 Responsive Design কেন দরকার?
-
-একটি Website Desktop, Laptop, Tablet ও Mobile-এ ব্যবহারযোগ্য হওয়া উচিত। Responsive Design না থাকলে ছোট Screen-এ Horizontal Scroll, ভাঙা Layout এবং পড়তে অসুবিধা হতে পারে।
-
-## 9.2 Viewport
-
-Viewport হলো Browser-এর দৃশ্যমান Page Area। Mobile Device-এ সঠিক Viewport Configuration-এর জন্য HTML-এ সাধারণত এটি ব্যবহার করা হয়:
-
+## 9.2 Viewport Meta Tag
+Mobile Browser-এ Layout Viewport সঠিকভাবে নির্ধারণের জন্য HTML-এর head-এ সাধারণত এটি লাগে:
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ```
+এটি HTML metadata—CSS Property নয়।
 
-এটি HTML Metadata; CSS Property নয়।
-
-## 9.3 Media Queries
-
-Media Query নির্দিষ্ট Media Feature অনুযায়ী CSS Rule প্রয়োগ করে।
-
+## 9.3 Fluid Layout
+Fixed width-এর বদলে percentage, max-width, minmax ও flexible units ব্যবহার করো।
 ```css
-/* Mobile-first base style */
 .container {
-    width: min(100% - 2rem, 70rem);
-    margin-inline: auto;
-}
-
-/* Wider screens */
-@media (min-width: 48rem) {
-    .layout {
-        display: grid;
-        grid-template-columns: 2fr 1fr;
-        gap: 2rem;
-    }
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
 }
 ```
 
-Modern Range Syntax:
-
-```css
-@media (width >= 60rem) {
-    .sidebar { display: block; }
-}
-```
-
-## 9.4 Mobile-first ও Desktop-first
-
-**Mobile-first:** ছোট Screen-এর Base Style আগে; বড় Screen-এর জন্য `min-width` Query।
-
-**Desktop-first:** বড় Screen-এর Base Style আগে; ছোট Screen-এর জন্য `max-width` Query।
-
-Mobile-first প্রায়ই সহজ ও Progressive Enhancement-ভিত্তিক পদ্ধতি, তবে Content ও Project-এর প্রয়োজন অনুযায়ী সিদ্ধান্ত নিন।
-
-## 9.5 Breakpoints
-
-Breakpoint হলো এমন Viewport Width যেখানে Layout পরিবর্তন করা হয়। নির্দিষ্ট Device Model মুখস্থ না করে Content যেখানে ভাঙে বা অস্বস্তিকর হয়, সেই অনুযায়ী Breakpoint নির্ধারণ করুন।
-
-উদাহরণস্বরূপ: 40rem, 48rem, 64rem—এগুলো কেবল সম্ভাব্য Starting Point; বাধ্যতামূলক Standard নয়।
-
-## 9.6 Flexible Layout
-
+## 9.4 Media Queries
+Media Query নির্দিষ্ট viewport বা user/device preference অনুযায়ী CSS চালু করে।
 ```css
 .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (width >= 48rem) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (width >= 70rem) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
 }
 ```
+Breakpoint device model দেখে নয়—যেখানে Content আর সুন্দরভাবে fit করে না, সেখানে নির্ধারণ করো।
 
-Flexbox ও Grid Content অনুযায়ী Layout-কে Flexible করতে সাহায্য করে।
+## 9.5 Mobile-first ও Desktop-first
+**Mobile-first:** ছোট viewport-এর base style আগে; বড় screen-এ min-width query দিয়ে enhancement।
+**Desktop-first:** বড় viewport-এর base style; ছোট screen-এর জন্য max-width query।
+নতুন Project-এ Mobile-first প্রায়ই সহজ, তবে Content ও Design অনুযায়ী সিদ্ধান্ত নাও।
 
-## 9.7 Responsive Images
-
-CSS দিয়ে Image Container-এর বাইরে চলে যাওয়া আটকানো যায়:
-
+## 9.6 Responsive Images
 ```css
-img {
-    max-width: 100%;
-    height: auto;
+img, video {
+  max-width: 100%;
+  height: auto;
 }
 ```
+এটি media-কে container-এর বাইরে overflow করা থেকে রক্ষা করে। Responsive source নির্বাচন করতে HTML-এর srcset, sizes ও picture ব্যবহার করা যায়—এগুলো CSS নয়।
 
-HTML-এর `srcset`, `sizes` এবং `<picture>` ব্যবহার করে উপযুক্ত Image Source নির্বাচন করা যায়। এগুলো HTML Feature, CSS নয়।
-
-## 9.8 Responsive Typography
-
+## 9.7 Responsive Typography
 ```css
 h1 {
-    font-size: clamp(2rem, 5vw, 4rem);
-    line-height: 1.1;
+  font-size: clamp(2rem, 4vw + 1rem, 4.5rem);
+  line-height: 1.1;
 }
 ```
+clamp() minimum ও maximum size নিশ্চিত করে। শুধু viewport অনুযায়ী font বাড়ালে ছোট screen-এ পড়তে অসুবিধা হতে পারে—সীমা রাখো।
 
-`clamp()` দিয়ে Minimum, Fluid Preferred এবং Maximum Font Size নির্ধারণ করা যায়।
-
-## 9.9 অন্যান্য Media Features
-
-* `orientation` — Portrait / Landscape
-* `prefers-color-scheme` — Light / Dark Preference
-* `prefers-reduced-motion` — কম Motion পছন্দ
-* `hover` ও `pointer` — Input Capability
-* `resolution` — Display Resolution
-
+## 9.8 Flexbox ও Grid দিয়ে Responsive Layout
 ```css
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto;
-        animation-duration: 0.01ms;
-        transition-duration: 0.01ms;
-    }
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
 }
 ```
+Available space অনুযায়ী column সংখ্যা বদলাতে পারে; সব layout-এ Media Query দরকার হয় না।
 
-## Best Practices
+## 9.9 Orientation ও Preference Queries
+```css
+@media (orientation: landscape) {
+  .hero { min-height: 70svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+```
+prefers-reduced-motion সম্মান করো। prefers-color-scheme, prefers-contrast, hover ও pointer-ও প্রাসঙ্গিক হতে পারে।
 
-* Content-first Breakpoint ব্যবহার করুন।
-* Fixed Width-এর বদলে Fluid Layout তৈরি করুন।
-* Touch Target যথেষ্ট বড় রাখুন।
-* Horizontal Overflow পরীক্ষা করুন।
-* Keyboard, Zoom ও Reduced Motion পরীক্ষা করুন।
-* বাস্তব Device এবং Browser DevTools—দুইভাবেই পরীক্ষা করুন।
+## 9.10 Responsive Testing Checklist
+- 320px থেকে বড় Desktop width পর্যন্ত পরীক্ষা।
+- Horizontal scrolling হচ্ছে কি না।
+- Text zoom করলে layout ভাঙে কি না।
+- Keyboard দিয়ে সব control ব্যবহার করা যায় কি না।
+- Images ও video overflow করছে কি না।
+- Touch target যথেষ্ট বড় কি না।
+- Landscape ও portrait উভয় অবস্থায় ব্যবহারযোগ্য কি না।
 
-## সারসংক্ষেপ
-
-Responsive Design Website-কে বিভিন্ন Viewport-এ ব্যবহারযোগ্য করে। Media Queries, Flexible Layout, Responsive Images, Fluid Typography এবং Content-driven Breakpoints এর প্রধান উপাদান।
+## Practice Tasks
+1. Single-column card layout বানাও; tablet-এ ২ ও desktop-এ ৩ column করো।
+2. Responsive navigation তৈরি করো।
+3. clamp() দিয়ে typography scale বানাও।
+4. prefers-reduced-motion পরীক্ষা করো।
+5. DevTools Device Toolbar দিয়ে বিভিন্ন viewport পরীক্ষা করো।
 
 ## References
-
-* [MDN — Responsive Design](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design)
-* [web.dev — Responsive Web Design](https://web.dev/learn/design/)
+- [MDN — Responsive Design](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design)
+- [MDN — Media Queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries)
+- [web.dev — Responsive design](https://web.dev/learn/design/)
+- [web.dev — Responsive images](https://web.dev/learn/images/responsive-images/)
