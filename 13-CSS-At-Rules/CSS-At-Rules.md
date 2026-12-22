@@ -1,4 +1,4 @@
-# অধ্যায় 13 — CSS At-Rules
+# Topic 13 — CSS At-Rules
 
 ## 1. At-Rule কী?
 CSS At-rule হলো @ চিহ্ন দিয়ে শুরু হওয়া special instruction। এগুলো stylesheet-এর structure, conditional styling, font loading, animation, cascade layer ও browser capability অনুযায়ী rule প্রয়োগ নিয়ন্ত্রণ করতে পারে।
