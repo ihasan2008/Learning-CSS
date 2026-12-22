@@ -1,111 +1,93 @@
 # > 7. CSS Values
 
-CSS Value হলো কোনো Property-তে দেওয়া নির্দিষ্ট মান। Value হতে পারে Keyword, Number, Length, Percentage, Color, String, URL বা Function।
-
-## 7.1 Common Keywords
-
-### auto
-
-Browser বা Layout Algorithm-কে স্বয়ংক্রিয়ভাবে Value নির্ধারণ করতে দেয়। এর অর্থ Property অনুযায়ী বদলে যায়।
+## 7.1 CSS Value কী?
+Declaration-এর Colon-এর পর Property-এর যে মান লেখা হয় সেটি Value। প্রতিটি Property নির্দিষ্ট ধরনের Value গ্রহণ করে—Color, Length, Number, Keyword, URL বা Function।
 
 ```css
-.container {
-    width: auto;
-    margin-inline: auto;
+.card {
+  width: 20rem;       /* length */
+  opacity: 0.9;       /* number */
+  color: navy;        /* color */
+  display: grid;      /* keyword */
+  margin: auto;       /* keyword */
 }
 ```
 
-### initial
+## 7.2 Common Value Types
+| Type | Example |
+|---|---|
+| Length | `12px`, `2rem` |
+| Percentage | `50%` |
+| Number | `1.5`, `700` |
+| Color | `tomato`, `#123456` |
+| Keyword | `auto`, `none`, `solid` |
+| URL | `url("../image.png")` |
+| Function | `calc(100% - 2rem)` |
+| String | `"Open Sans"` |
 
-Property-কে CSS Specification-এ নির্ধারিত Initial Value-তে ফিরিয়ে দেয়।
-
+## 7.3 auto
+auto-এর অর্থ Property অনুযায়ী বদলায়। Width-এ available space বা intrinsic sizing behavior, margin-এ automatic distribution, Grid/Flex-এ auto sizing—সব একই অর্থ নয়।
 ```css
-.box { display: initial; }
+.container { width: auto; }
+.center {
+  width: min(100% - 2rem, 60rem);
+  margin-inline: auto;
+}
 ```
 
-### inherit
+## 7.4 CSS-wide Keywords
 
-Parent Element-এর Computed Value গ্রহণ করে।
+- `initial`: Property-কে specification-defined initial value-এ ফিরিয়ে দেয়।
+- `inherit`: Parent-এর computed value inherit করে।
+- `unset`: Property inherited হলে inherit, না হলে initial-এর মতো।
+- `revert`: বর্তমান Cascade Origin-এর style rollback করে আগের origin-এর উপযুক্ত value ব্যবহার করে।
+- `revert-layer`: বর্তমান Cascade Layer-এর Declaration rollback করে আগের layer/পর্যায়ের value বিবেচনা করে।
 
 ```css
 .child { color: inherit; }
+.reset { all: initial; }
 ```
+সতর্কতা: `all` shorthand custom properties ও কিছু বিশেষ property বাদে অনেক property reset করে।
 
-### unset
-
-Property Inherited হলে `inherit`, না হলে `initial`-এর মতো কাজ করে।
-
-### revert
-
-বর্তমান Cascade Origin-এর Style থেকে আগের Origin-এর দিকে Revert করে; এটি `initial`-এর সমান নয়।
-
-### revert-layer
-
-বর্তমান Cascade Layer-এর Style বাদ দিয়ে আগের Layer-এর উপযুক্ত Value-তে ফিরে যায়।
-
-## 7.2 Number ও Length Values
-
+## 7.5 calc()
 ```css
-.box {
-    opacity: 0.8;
-    width: 300px;
-    margin: 1rem;
-    line-height: 1.5;
-}
+.sidebar { width: calc(100% - 18rem); }
 ```
+Compatible unit-এর calculation করা যায়। Arithmetic operator-এর চারপাশে whitespace রাখো: `calc(100% - 2rem)`।
 
-Length-এর জন্য উপযুক্ত Unit দরকার; তবে শূন্যের ক্ষেত্রে Unit বাদ দেওয়া যায়।
-
-## 7.3 Percentage Values
-
-Percentage-এর Reference Property অনুযায়ী নির্ধারিত হয়।
-
+## 7.6 min(), max(), clamp()
 ```css
-.child {
-    width: 50%;
-}
+.container { width: min(100% - 2rem, 72rem); }
+.title { font-size: clamp(2rem, 5vw, 4rem); }
+.panel { padding: max(1rem, 3vw); }
 ```
+- min(): ছোট মানটি নির্বাচন করে।
+- max(): বড় মানটি নির্বাচন করে।
+- clamp(min, preferred, max): preferred value-কে সীমার মধ্যে রাখে।
 
-## 7.4 CSS Functions as Values
-
-`calc()`, `min()`, `max()`, `clamp()` এবং `var()` Value তৈরি বা হিসাব করতে সাহায্য করে।
-
+## 7.7 var()
 ```css
-.container {
-    width: calc(100% - 2rem);
-    max-width: 70rem;
-    padding: clamp(1rem, 3vw, 2rem);
-}
+:root { --brand: #2457c5; }
+a { color: var(--brand); }
+.card { color: var(--text-color, #222); }
 ```
+Custom Property ব্যবহার করে; দ্বিতীয় argument fallback।
 
-## 7.5 CSS-wide Keywords বনাম সাধারণ Keywords
+## 7.8 Value Processing
+CSS Value বিভিন্ন পর্যায়ে resolve হয়—Specified, Computed, Used এবং Actual Value। উদাহরণ: `width: 50%`-এর percentage Layout-এর সময় containing block অনুযায়ী Used Value-তে রূপ নিতে পারে।
 
-`inherit`, `initial`, `unset`, `revert`, `revert-layer` হলো CSS-wide Keywords। অন্যদিকে `auto`, `none`, `normal`, `transparent` নির্দিষ্ট Property-তে ব্যবহৃত সাধারণ Value হতে পারে।
+## 7.9 Invalid Value
+Property unsupported বা invalid Value পেলে Declaration সাধারণত বাদ পড়ে। DevTools-এ invalid Declaration ও Computed Style দেখে কারণ খুঁজে বের করো।
 
-## 7.6 Invalid Values
-
-কোনো Property-তে অসমর্থিত Value দিলে Browser সাধারণত সেই Declaration বাদ দেয়।
-
-```css
-p {
-    color: ultrablue; /* Invalid color */
-    font-size: 18px;  /* Valid declaration */
-}
-```
-
-## Best Practices
-
-* Property অনুযায়ী Value-এর Syntax শিখুন।
-* `inherit` ও `initial`-কে একই মনে করবেন না।
-* `revert` ও `revert-layer`-এর Cascade সম্পর্ক বুঝুন।
-* Responsive Value-এর জন্য `clamp()` ও `min()` অনুশীলন করুন।
-* DevTools-এ Computed Value পরীক্ষা করুন।
-
-## সারসংক্ষেপ
-
-CSS Value কোনো Property-এর কার্যকর মান নির্ধারণ করে। Keyword, Number, Unit, Percentage, Color এবং Function—সবই Value হতে পারে। CSS-wide Keyword Cascade ও Inheritance নিয়ন্ত্রণে গুরুত্বপূর্ণ।
+## Practice Tasks
+1. একই Property-তে initial, inherit, unset তুলনা করো।
+2. calc() দিয়ে viewport width থেকে spacing বাদ দাও।
+3. clamp() দিয়ে responsive font size বানাও।
+4. revert ও revert-layer নিয়ে Cascade Layer example পরীক্ষা করো।
 
 ## References
-
-* [MDN — CSS Values and Units](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Values_and_Units)
-* [MDN — CSS-wide Keywords](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade/Cascade)
+- [MDN — CSS Values and Units](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Values_and_Units)
+- [MDN — CSS-wide keywords](https://developer.mozilla.org/en-US/docs/Web/CSS/Value_definition_syntax#css-wide_keywords)
+- [MDN — calc()](https://developer.mozilla.org/en-US/docs/Web/CSS/calc)
+- [MDN — min()](https://developer.mozilla.org/en-US/docs/Web/CSS/min)
+- [MDN — clamp()](https://developer.mozilla.org/en-US/docs/Web/CSS/clamp)
