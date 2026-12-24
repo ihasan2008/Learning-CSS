@@ -1,0 +1,39 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+}
+
+.profile {
+    width: min(90%, 32rem);
+    margin: 5rem Auto;
+    padding: 2rem;
+    background-color: white;
+    border-radius: 1rem;
+    text-align: center;
+}
+
+.profile_name {
+    color: #1d4ed8;
+    font-size: 2rem;
+}
+
+.profile_description {
+    color: #475569;
+    line-height: 1.6;
+}
+
+.profile_button {
+    padding: 0.7rem 1.2rem;
+    color: white;
+    background-color: #1d4ed8;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+
+/* Main page styles 
+
+continue writing your CSS code here
+
+*/
